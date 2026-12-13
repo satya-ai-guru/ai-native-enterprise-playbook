@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The AI-Native Enterprise — Executive Playbook & Interactive Edition</title>
+  <meta name="description" content="An executive playbook for rebuilding your organization in the age of AI: 12 chapters, 48 verified enterprise case studies, 120+ quotes, and 12 interactive C-suite diagnostic and strategy tools." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F172A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F8FAFC' font-family='Georgia,serif' font-weight='600' font-size='30'%3EAI%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Reading Progress Bar -->
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Top Executive Masthead -->
+  <header class="masthead" role="banner">
+    <div class="masthead-left">
+      <button id="btn-sidebar-toggle" class="icon-btn mobile-only" aria-label="Toggle chapter menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a href="#overview" class="brand-link" id="nav-brand">
+        <span class="brand-monogram" aria-hidden="true">AI</span>
+        <span class="brand-text">
+          <span class="brand-title">The AI-Native Enterprise</span>
+          <span class="brand-sub">Executive Playbook</span>
+        </span>
+      </a>
+    </div>
+
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <button class="nav-pill" data-view="overview" id="nav-overview">Overview</button>
+      <button class="nav-pill" data-view="chapter" id="nav-chapter">Read Book</button>
+      <button class="nav-pill" data-view="tools" id="nav-tools">Interactive Tools</button>
+      <button class="nav-pill" data-view="cases" id="nav-cases">Case Studies</button>
+      <button class="nav-pill" data-view="roadmap" id="nav-roadmap">12-Month Roadmap</button>
+    </nav>
+
+    <div class="masthead-right">
+      <button id="btn-search-open" class="search-trigger" aria-label="Search book (Command+K)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span class="search-trigger-label">Search</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <button id="btn-font-toggle" class="icon-btn" title="Toggle comfortable large reading font" aria-label="Toggle reading font size">
+        <span class="font-toggle-label">Aa</span>
+      </button>
+      <a id="link-drive-vault" href="https://drive.google.com/drive/folders/1N7aJwIgrgmHyEUteUlThfzfTpf23sNRr" target="_blank" rel="noopener noreferrer" class="drive-btn" title="Open full Google Drive repository">
+        <span>Drive Vault</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Workspace Shell -->
+  <div class="app-shell">
+    <!-- Persistent Left Executive TOC Rail -->
+    <aside id="chapter-rail" class="chapter-rail" aria-label="Table of Contents">
+      <div class="rail-header">
+        <span class="rail-kicker">Table of Contents</span>
+        <span id="rail-progress-text" class="rail-progress-text">0 / 12 Read</span>
+      </div>
+      <div class="rail-progress-track">
+        <div id="rail-progress-fill" class="rail-progress-fill" style="width: 0%"></div>
+      </div>
+      <div id="rail-toc" class="rail-toc"></div>
+      <div class="rail-footer">
+        <button id="btn-rail-quotes" class="rail-utility-btn">
+          <span>Quotes &amp; Epigraphs Bank</span>
+          <span class="rail-count" id="rail-quotes-count">120+</span>
+        </button>
+        <button id="btn-rail-print" class="rail-utility-btn">
+          <span>Print / Save Executive PDF</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <div id="rail-backdrop" class="rail-backdrop" aria-hidden="true"></div>
+
+    <!-- Main Dynamic Content Canvas -->
+    <main id="main-content" class="main-content" role="main" tabindex="-1">
+      <div class="loading-state">
+        <div class="loading-spinner"></div>
+        <p>Loading The AI-Native Enterprise Playbook…</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Global Search Modal (Cmd+K) -->
+  <div id="search-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="search-modal-title" hidden>
+    <div class="search-dialog">
+      <div class="search-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="search-input" type="search" placeholder="Search chapters, 48 case studies, 120+ quotes, or executive tools…" autocomplete="off" />
+        <button id="btn-search-close" class="kbd-close" aria-label="Close search">ESC</button>
+      </div>
+      <h2 id="search-modal-title" class="sr-only">Search Book Playbook</h2>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Full-Resolution Visual Lightbox -->
+  <div id="lightbox-modal" class="modal-overlay lightbox-overlay" role="dialog" aria-modal="true" aria-label="Diagram viewer" hidden>
+    <div class="lightbox-frame">
+      <div class="lightbox-bar">
+        <span id="lightbox-caption" class="lightbox-caption"></span>
+        <button id="btn-lightbox-close" class="lightbox-close" aria-label="Close image viewer">Close ✕</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
