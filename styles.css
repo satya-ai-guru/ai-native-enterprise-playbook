@@ -2276,3 +2276,740 @@ select.exec-select, input.exec-input, textarea.exec-textarea {
     background: #FFFFFF;
   }
 }
+
+/* ==========================================================================
+   SECOND EDITION UPGRADES: COVER PAGE, AUTHOR PORTRAIT, QUIZ STUDIO,
+   MULTIMEDIA RESOURCE LIBRARY, DOWNLOADABLE PDFS & 5-HOUSE EDITORIAL REVIEW
+   ========================================================================== */
+
+.brand-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 1.5px solid var(--bg-ink);
+  flex-shrink: 0;
+}
+
+/* Luxury Hardcover Book Cover Stage */
+.cover-stage {
+  background: var(--bg-ink);
+  color: var(--text-on-ink);
+  border-radius: var(--radius-lg);
+  padding: 44px 48px;
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  gap: 44px;
+  align-items: center;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 36px;
+}
+
+.hardcover-wrap {
+  perspective: 1100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.hardcover-book {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 4px 10px 10px 4px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: -10px 18px 42px rgba(0, 0, 0, 0.58), 2px 0 0 rgba(255, 255, 255, 0.1) inset;
+  cursor: zoom-in;
+  transform: rotateY(-5deg);
+  transition: transform 280ms ease, box-shadow 280ms ease;
+  background: #0A1124;
+  padding: 0;
+}
+
+.hardcover-book:hover {
+  transform: rotateY(0deg) translateY(-4px);
+  box-shadow: -4px 24px 52px rgba(0, 0, 0, 0.65);
+}
+
+.hardcover-book img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cover-caption-hint {
+  font-size: 0.72rem;
+  color: #94A3B8;
+  letter-spacing: 0.04em;
+}
+
+.cover-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.author-byline-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  margin-bottom: 24px;
+}
+
+.author-byline-bar img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 2px solid #F59E0B;
+  flex-shrink: 0;
+}
+
+.author-byline-name {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: #FFFFFF;
+}
+
+.author-byline-meta {
+  font-size: 0.77rem;
+  color: #CBD5E1;
+}
+
+.author-byline-meta a {
+  color: #7DD3FC;
+  text-decoration: none;
+}
+
+.author-byline-meta a:hover {
+  text-decoration: underline;
+}
+
+/* 5-House Editorial Praise Strip */
+.houses-ribbon {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.house-mini-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+}
+
+.house-mini-card:hover {
+  border-color: var(--bg-ink);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-xs);
+}
+
+.house-mini-name {
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--bg-ink);
+  margin-bottom: 4px;
+}
+
+.house-mini-lens {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.house-mini-score {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent-brass);
+}
+
+/* Chapter Hero PDF Download & Coined Law Pill */
+.ch-pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 6px;
+  background: #F59E0B;
+  color: #0F172A;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 140ms ease, transform 140ms ease;
+  white-space: nowrap;
+}
+
+.ch-pdf-btn:hover {
+  background: #FBBF24;
+  transform: translateY(-1px);
+  text-decoration: none !important;
+}
+
+.coined-law-banner {
+  background: var(--bg-tinted);
+  border: 1px solid #BAE6FD;
+  border-left: 4px solid var(--accent-blue);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.coined-law-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-blue);
+  margin-bottom: 4px;
+}
+
+.coined-law-name {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 600;
+  color: var(--bg-ink);
+  margin: 0 0 5px;
+}
+
+.coined-law-def {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 720px;
+}
+
+/* Interactive Quiz & Reflection Studio */
+.quiz-shell {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.quiz-header {
+  background: var(--bg-ink);
+  color: #FFFFFF;
+  padding: 26px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.quiz-score-pill {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 12px 18px;
+  text-align: right;
+  min-width: 170px;
+}
+
+.quiz-score-pill.mastered {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: #34D399;
+}
+
+.quiz-score-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #FFFFFF;
+}
+
+.quiz-score-lbl {
+  display: block;
+  font-size: 0.72rem;
+  color: #CBD5E1;
+  margin-top: 3px;
+}
+
+.quiz-body {
+  padding: 28px 32px 34px;
+}
+
+.quiz-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.quiz-section-head h3 {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  margin: 2px 0 0;
+  color: var(--bg-ink);
+}
+
+.quiz-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.quiz-card {
+  background: var(--bg-paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+}
+
+.quiz-card.is-correct { border-left: 4px solid var(--accent-emerald); }
+.quiz-card.is-wrong { border-left: 4px solid var(--accent-brass); }
+
+.quiz-card-top, .reflection-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.quiz-type-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 4px;
+}
+
+.quiz-type-badge.scenario { background: var(--accent-blue-soft); color: var(--accent-blue); }
+.quiz-type-badge.myth { background: var(--accent-brass-soft); color: var(--accent-brass); }
+.quiz-type-badge.reflect { background: #E2E8F0; color: var(--bg-ink); }
+
+.quiz-status-tag {
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+.quiz-status-tag.ok { color: var(--accent-emerald); }
+.quiz-status-tag.retry { color: var(--accent-brass); }
+
+.quiz-q-title {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: var(--bg-ink);
+}
+
+.quiz-q-prompt {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  line-height: 1.58;
+  margin: 0 0 16px;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.quiz-options.myth-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.quiz-opt-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+  padding: 12px 15px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: border-color 130ms ease, background 130ms ease;
+}
+
+.quiz-opt-btn:hover {
+  border-color: var(--accent-blue);
+  background: var(--bg-tinted);
+}
+
+.quiz-opt-btn.opt-correct {
+  background: #ECFDF5;
+  border-color: var(--accent-emerald);
+  color: #064E3B;
+}
+
+.quiz-opt-btn.opt-wrong {
+  background: #FEF2F2;
+  border-color: var(--accent-crimson);
+  color: #7F1D1D;
+}
+
+.quiz-opt-letter {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  color: var(--bg-ink);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.opt-correct .quiz-opt-letter { background: var(--accent-emerald); color: #FFFFFF; }
+.opt-wrong .quiz-opt-letter { background: var(--accent-crimson); color: #FFFFFF; }
+
+.quiz-verdict {
+  margin-top: 16px;
+  padding: 16px 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--bg-ink);
+  border-radius: 0 8px 8px 0;
+}
+
+.quiz-verdict-title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent-blue);
+  margin-bottom: 5px;
+}
+
+.quiz-verdict p {
+  font-size: 0.86rem;
+  margin: 0 0 8px;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+.quiz-benchmark {
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  padding-top: 8px;
+  border-top: 1px solid var(--bg-subtle);
+}
+
+.reflection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.reflection-card {
+  background: var(--bg-paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.role-chip {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-blue);
+}
+
+.facilitation-tip {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.text-link-btn {
+  background: none;
+  border: none;
+  color: var(--accent-blue);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.text-link-btn:hover { text-decoration: underline; }
+
+.starter-box {
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  color: #78350F;
+  margin-bottom: 10px;
+  line-height: 1.48;
+}
+
+.reflection-textarea {
+  resize: vertical;
+  min-height: 96px;
+  line-height: 1.5;
+}
+
+/* Multimedia Resource Cards (YouTube, Blogs, White Papers) */
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.resource-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.resource-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--bg-ink);
+}
+
+.res-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 4px;
+}
+
+.res-badge.youtube { background: #FEE2E2; color: #B91C1C; }
+.res-badge.blog { background: var(--accent-blue-soft); color: var(--accent-blue); }
+.res-badge.paper { background: var(--accent-brass-soft); color: var(--accent-brass); }
+
+.res-title {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--bg-ink);
+  line-height: 1.32;
+  margin: 0;
+}
+
+.res-source {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.res-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0;
+  flex: 1;
+}
+
+.res-cta {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-blue);
+  padding-top: 10px;
+  border-top: 1px solid var(--bg-subtle);
+}
+
+/* Downloadable PDF Shelf */
+.pdf-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+  margin-bottom: 36px;
+}
+
+.pdf-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pdf-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent-brass);
+}
+
+.pdf-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--bg-ink);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.pdf-card-law {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.pdf-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.pdf-dl-link {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--bg-ink);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.77rem;
+  font-weight: 600;
+}
+
+.pdf-dl-link:hover { background: var(--bg-ink-soft); }
+
+/* 5-Publishing-House Editorial Review Dashboard */
+.editorial-score-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.editorial-house-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+  gap: 18px;
+  margin-bottom: 36px;
+}
+
+.house-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.house-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.house-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  margin: 0;
+  color: var(--bg-ink);
+}
+
+.house-rating-badge {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--bg-ink);
+  color: #F59E0B;
+  padding: 5px 10px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.author-bio-card {
+  background: var(--bg-ink);
+  color: #F8FAFC;
+  border-radius: var(--radius-lg);
+  padding: 32px 36px;
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 34px;
+}
+
+.author-bio-card img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 3px solid #F59E0B;
+}
+
+@media (max-width: 1060px) {
+  .cover-stage { grid-template-columns: 1fr; padding: 32px 26px; }
+  .houses-ribbon { grid-template-columns: repeat(2, 1fr); }
+  .reflection-grid { grid-template-columns: 1fr; }
+  .editorial-house-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .houses-ribbon { grid-template-columns: 1fr; }
+  .quiz-options.myth-grid { grid-template-columns: 1fr; }
+  .author-bio-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+}

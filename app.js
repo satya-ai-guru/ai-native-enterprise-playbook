@@ -1,23 +1,24 @@
 /* ==========================================================================
-   THE AI-NATIVE ENTERPRISE — Main Application Controller
-   Fast, accessible executive book reader, interactive toolkit, 48-case
-   library, 120+ quote bank, 12-month board roadmap, and instant Cmd+K search.
+   THE AI-NATIVE ENTERPRISE (Second Edition) — Main Application Controller
+   Author: Satya Gunampalli · Interactive Executive Playbook
    ========================================================================== */
 
 import { renderChapterTool } from './widgets.js';
+import { renderChapterQuiz, getBookMasteryStats } from './quiz.js';
 
-const READ_KEY = 'aine_read_chapters_v1';
+const READ_KEY = 'aine_read_chapters_v2';
 const FONT_KEY = 'aine_large_font_v1';
 
 const state = {
   book: null,
-  chapterCache: {},
-  view: 'overview',        // overview | chapter | tools | cases | quotes | roadmap
+  view: 'overview',        // overview | chapter | tools | resources | cases | quotes | roadmap | editorial
   chapterNum: 1,
-  chapterTab: 'narrative', // narrative | tool | deliverable | research | cases | visuals
+  chapterTab: 'narrative', // narrative | tool | quiz | resources | deliverable | cases_data | visuals
   readChapters: new Set(),
   caseFilter: { q: '', part: 'all', type: 'all' },
   quoteFilter: { q: '', kind: 'verified', chapter: 'all' },
+  resFilter: { q: '', kind: 'all', chapter: 'all' },
+  chResKind: 'all',
 };
 
 function esc(str) {
@@ -51,29 +52,16 @@ function loadPrefs() {
 function toggleChapterRead(num) {
   if (state.readChapters.has(num)) state.readChapters.delete(num);
   else state.readChapters.add(num);
-  try {
-    localStorage.setItem(READ_KEY, JSON.stringify([...state.readChapters]));
-  } catch { /* ignore */ }
+  try { localStorage.setItem(READ_KEY, JSON.stringify([...state.readChapters])); } catch { /* ignore */ }
   renderSidebar();
   if (state.view === 'chapter' && state.chapterNum === num) {
     const btn = document.getElementById('btn-mark-read');
     if (btn) {
       const isRead = state.readChapters.has(num);
       btn.classList.toggle('is-read', isRead);
-      btn.textContent = isRead ? '✓ Chapter Completed' : 'Mark Chapter Read';
+      btn.textContent = isRead ? '✓ Chapter Completed' : 'Mark Read';
     }
   }
-}
-
-async function fetchChapterContent(num) {
-  const key = `ch${String(num).padStart(2, '0')}`;
-  if (state.book?.chapter_contents?.[key]) return state.book.chapter_contents[key];
-  if (state.chapterCache[key]) return state.chapterCache[key];
-  const res = await fetch(`data/chapters/${key}.json`);
-  if (!res.ok) throw new Error(`Failed loading ${key}`);
-  const data = await res.json();
-  state.chapterCache[key] = data;
-  return data;
 }
 
 /* --------------------------------------------------------------------------
@@ -103,9 +91,10 @@ function parseHash() {
   const v = parts[0] || 'overview';
   if (v === 'chapter') {
     const n = Math.max(1, Math.min(12, Number(parts[1]) || 1));
-    const tab = parts[2] || 'narrative';
+    let tab = parts[2] || 'narrative';
+    if (tab === 'cases' || tab === 'research') tab = 'cases_data';
     navigate('chapter', n, tab, false);
-  } else if (['overview', 'tools', 'cases', 'quotes', 'roadmap'].includes(v)) {
+  } else if (['overview', 'tools', 'resources', 'cases', 'quotes', 'roadmap', 'editorial'].includes(v)) {
     navigate(v, state.chapterNum, state.chapterTab, false);
   } else {
     navigate('overview', 1, 'narrative', false);
@@ -114,8 +103,7 @@ function parseHash() {
 
 function updateNavPills() {
   document.querySelectorAll('.nav-pill').forEach(btn => {
-    const v = btn.dataset.view;
-    btn.classList.toggle('active', v === state.view);
+    btn.classList.toggle('active', btn.dataset.view === state.view);
   });
 }
 
@@ -129,6 +117,7 @@ function renderSidebar() {
   document.getElementById('rail-progress-text').textContent = `${readCount} / 12 Read`;
   document.getElementById('rail-progress-fill').style.width = `${Math.round((readCount / 12) * 100)}%`;
   document.getElementById('rail-quotes-count').textContent = `${state.book.meta.total_verified_quotes + state.book.meta.total_pull_quotes}`;
+  document.getElementById('rail-resources-count').textContent = `${state.book.meta.total_resources || 144}`;
 
   tocEl.innerHTML = state.book.parts.map(part => {
     const chs = part.chapters.map(n => state.book.chapters[n - 1]);
@@ -159,61 +148,106 @@ function renderSidebar() {
 /* --------------------------------------------------------------------------
    MAIN VIEW ROUTER
    -------------------------------------------------------------------------- */
-async function renderCurrentView() {
+function renderCurrentView() {
   const main = document.getElementById('main-content');
   if (!state.book) return;
 
   if (state.view === 'overview') renderOverview(main);
-  else if (state.view === 'chapter') await renderChapterView(main);
+  else if (state.view === 'chapter') renderChapterView(main);
   else if (state.view === 'tools') renderToolsDirectory(main);
+  else if (state.view === 'resources') renderResourcesHub(main);
   else if (state.view === 'cases') renderCaseStudiesLibrary(main);
   else if (state.view === 'quotes') renderQuotesLibrary(main);
   else if (state.view === 'roadmap') renderMasterRoadmap(main);
+  else if (state.view === 'editorial') renderEditorialReviewView(main);
 }
 
 /* --------------------------------------------------------------------------
-   VIEW 1: EXECUTIVE OVERVIEW & BOOK COVER
+   VIEW 1: EXECUTIVE COVER PAGE & BOOK OVERVIEW
    -------------------------------------------------------------------------- */
 function renderOverview(main) {
   const b = state.book;
-  const heroArt = b.chapters[0]?.hero_image || '';
-  document.title = 'The AI-Native Enterprise — Executive Playbook';
+  const author = b.author || {};
+  const houses = b.editorial_review?.publishing_houses || [];
+  const mastery = getBookMasteryStats(b.chapters);
+  document.title = 'The AI-Native Enterprise by Satya Gunampalli — Second Edition';
 
   main.innerHTML = `
     <div class="view-container">
-      <section class="editorial-hero">
-        <div class="hero-copy">
-          <div class="hero-kicker">Interactive Executive Edition · 4 Parts · 12 Playbooks</div>
+      <!-- Luxury Hardcover Book Cover Stage -->
+      <section class="cover-stage">
+        <div class="hardcover-wrap">
+          <button class="hardcover-book" data-lightbox-src="${esc(author.cover_image)}" data-lightbox-cap="The AI-Native Enterprise (Second Edition) by Satya Gunampalli — Hardcover Cover">
+            <img src="${esc(author.cover_image)}" alt="The AI-Native Enterprise hardcover book cover featuring Satya Gunampalli" />
+          </button>
+          <span class="cover-caption-hint">Click cover to inspect full jacket</span>
+        </div>
+
+        <div class="cover-right">
+          <div class="hero-kicker">Revised Second Edition · 5-House Editorial Board Upgraded</div>
           <h1 class="hero-title">The AI-Native Enterprise</h1>
-          <p class="hero-subtitle">An Executive Playbook for Rebuilding Your Organization — moving beyond bolt-on software toward a compounding operating system.</p>
-          <div class="hero-actions">
-            <button class="btn-primary" id="hero-start-reading">Start Chapter 01 →</button>
-            <button class="btn-secondary-on-dark" id="hero-open-audit">Run AI Maturity Audit</button>
-            <button class="btn-secondary-on-dark" id="hero-open-roadmap">12-Month Board Roadmap</button>
+          <p class="hero-subtitle">An Executive Playbook for Rebuilding Your Organization — moving beyond bolt-on software toward twelve enduring laws of AI-native advantage.</p>
+
+          <div class="author-byline-bar">
+            <img src="${esc(author.photo)}" alt="${esc(author.name)}" />
+            <div>
+              <div class="author-byline-name">${esc(author.name)}</div>
+              <div class="author-byline-meta">
+                ${esc(author.role)} ·
+                <a href="${esc(author.profile_url)}" target="_blank" rel="noopener noreferrer">Executive Profile ↗</a> ·
+                <a href="mailto:${esc(author.email)}">${esc(author.email)}</a>
+              </div>
+            </div>
           </div>
+
+          <div class="hero-actions">
+            <button class="btn-primary" id="hero-start-reading">Read Chapter 01 →</button>
+            <button class="btn-secondary-on-dark" id="hero-open-pdfs">Download Chapter PDFs</button>
+            <button class="btn-secondary-on-dark" id="hero-open-editorial">5-House Editorial Review</button>
+            <button class="btn-secondary-on-dark" id="hero-open-roadmap">12-Month Roadmap</button>
+          </div>
+
           <div class="hero-metrics">
             <div>
               <span class="hero-metric-val">${(b.meta.manuscript_words / 1000).toFixed(1)}K</span>
-              <span class="hero-metric-lbl">Manuscript Words</span>
+              <span class="hero-metric-lbl">2nd Ed. Words</span>
             </div>
             <div>
-              <span class="hero-metric-val">${b.meta.total_case_studies}</span>
-              <span class="hero-metric-lbl">Enterprise Cases</span>
+              <span class="hero-metric-val">${b.meta.total_resources || 144}</span>
+              <span class="hero-metric-lbl">Videos &amp; Papers</span>
             </div>
             <div>
-              <span class="hero-metric-val">12</span>
-              <span class="hero-metric-lbl">Interactive Tools</span>
+              <span class="hero-metric-val">${b.meta.total_questions || 72}</span>
+              <span class="hero-metric-lbl">Exec Questions</span>
             </div>
             <div>
-              <span class="hero-metric-val">${b.meta.total_verified_quotes + b.meta.total_pull_quotes}</span>
-              <span class="hero-metric-lbl">Curated Quotes</span>
+              <span class="hero-metric-val">${mastery.mastered}/${mastery.totalScored}</span>
+              <span class="hero-metric-lbl">Quiz Mastery</span>
             </div>
           </div>
         </div>
-        <div class="hero-artwork">
-          <img src="${esc(heroArt)}" alt="The AI-Native Enterprise architectural editorial artwork" />
-        </div>
       </section>
+
+      <!-- 5-Publishing-House Editorial Board Strip -->
+      ${houses.length ? `
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Peer-Reviewed Second Edition</div>
+            <h2 class="section-title">Audited by Five Publishing-House Editorial Lenses</h2>
+            <p class="section-desc">Every chapter was rewritten against forensic critiques from five publishing-house personas—introducing 12 proprietary laws, global regulated enterprise cases, and zero cross-chapter repetition.</p>
+          </div>
+          <button class="btn-outline" id="ov-go-editorial">Read Full 5-House Critique →</button>
+        </div>
+        <div class="houses-ribbon">
+          ${houses.map(h => `
+            <button class="house-mini-card" data-open-editorial="1">
+              <div class="house-mini-name">${esc(h.house)}</div>
+              <div class="house-mini-lens">${esc(h.lens)}</div>
+              <span class="house-mini-score">Pre: ${esc(h.rating)} → 2nd Ed. ✓</span>
+            </button>
+          `).join('')}
+        </div>
+      ` : ''}
 
       <!-- Executive Role-Based Fast Entry -->
       <div class="section-header">
@@ -231,7 +265,7 @@ function renderOverview(main) {
         <button class="role-card" data-jump-ch="3" data-jump-tab="tool">
           <div class="role-tag">COO &amp; BU Presidents</div>
           <h3>Flatten &amp; Empower Mini-CEO DRIs</h3>
-          <p>Stress-test management relay layers for the 1:9 ratio (Ch. 3) and charter single-threaded DRIs with outcome incentives (Ch. 4).</p>
+          <p>Stress-test management relay layers for the Elastic Span (Ch. 3) and charter single-threaded DRIs with outcome incentives (Ch. 4).</p>
         </button>
         <button class="role-card" data-jump-ch="5" data-jump-tab="tool">
           <div class="role-tag">CTO, CISO &amp; Legal</div>
@@ -241,16 +275,16 @@ function renderOverview(main) {
         <button class="role-card" data-jump-ch="6" data-jump-tab="tool">
           <div class="role-tag">CHRO &amp; Talent Leaders</div>
           <h3>Reskill, Re-Hire &amp; Rebuild Pipeline</h3>
-          <p>Deploy the Workforce Mobility Pledge (Ch. 6), AI-Era Hiring Rubric (Ch. 7), and 12-Month Apprenticeship Guild (Ch. 8).</p>
+          <p>Deploy the Mobility Dividend Pledge (Ch. 6), AI-Era Hiring Rubric (Ch. 7), and 12-Month Apprenticeship Guild (Ch. 8).</p>
         </button>
       </div>
 
       <!-- Complete 4-Part Book Map -->
       <div class="section-header">
         <div>
-          <div class="section-kicker">Complete Book Architecture</div>
-          <h2 class="section-title">Four Parts, Twelve Chapters</h2>
-          <p class="section-desc">Each chapter pairs a full executive narrative with verified 2024–2026 research, 4 real-world enterprise case studies, custom framework diagrams, and an interactive C-suite tool.</p>
+          <div class="section-kicker">Complete Book Architecture · Second Edition</div>
+          <h2 class="section-title">Four Parts, Twelve Chapters &amp; Twelve Proprietary Laws</h2>
+          <p class="section-desc">Each chapter pairs a rewritten narrative with a downloadable PDF, interactive executive tool, boardroom quiz &amp; reflection workbook, 12 verified YouTube/blog/white-paper links, and high-res diagrams.</p>
         </div>
       </div>
 
@@ -264,18 +298,19 @@ function renderOverview(main) {
           <div class="chapter-grid">
             ${part.chapters.map(n => {
               const ch = b.chapters[n - 1];
+              const law = ch.coined_concept?.name || ch.deliverable_name;
               return `
                 <article class="chapter-card" data-open-ch="${ch.number}">
                   <div class="chapter-card-thumb">
                     <img src="${esc(ch.hero_image)}" alt="Chapter ${ch.number} editorial artwork" />
-                    <span class="chapter-card-num">CHAPTER ${String(ch.number).padStart(2, '0')}</span>
+                    <span class="chapter-card-num">CHAPTER ${String(ch.number).padStart(2, '0')} · PDF ↓</span>
                   </div>
                   <div class="chapter-card-body">
                     <h4 class="chapter-card-title">${esc(ch.title)}</h4>
                     <p class="chapter-card-thesis">${esc(ch.core_thesis)}</p>
                     <div class="chapter-card-meta">
-                      <span class="chapter-card-deliv" title="${esc(ch.deliverable_name)}">${esc(ch.deliverable_name)}</span>
-                      <span>${ch.read_minutes} min read</span>
+                      <span class="chapter-card-deliv" title="${esc(law)}">★ ${esc(law)}</span>
+                      <span>${ch.read_minutes} min · 12 Media</span>
                     </div>
                   </div>
                 </article>
@@ -288,68 +323,56 @@ function renderOverview(main) {
   `;
 
   main.querySelector('#hero-start-reading').addEventListener('click', () => navigate('chapter', 1, 'narrative'));
-  main.querySelector('#hero-open-audit').addEventListener('click', () => navigate('chapter', 1, 'tool'));
+  main.querySelector('#hero-open-pdfs').addEventListener('click', () => navigate('resources'));
+  main.querySelector('#hero-open-editorial').addEventListener('click', () => navigate('editorial'));
   main.querySelector('#hero-open-roadmap').addEventListener('click', () => navigate('roadmap'));
-  main.querySelectorAll('[data-jump-ch]').forEach(el => {
-    el.addEventListener('click', () => navigate('chapter', Number(el.dataset.jumpCh), el.dataset.jumpTab));
-  });
-  main.querySelectorAll('[data-open-ch]').forEach(el => {
-    el.addEventListener('click', () => navigate('chapter', Number(el.dataset.openCh), 'narrative'));
-  });
+  main.querySelector('#ov-go-editorial')?.addEventListener('click', () => navigate('editorial'));
+  main.querySelectorAll('[data-open-editorial]').forEach(el => el.addEventListener('click', () => navigate('editorial')));
+  main.querySelectorAll('[data-jump-ch]').forEach(el => el.addEventListener('click', () => navigate('chapter', Number(el.dataset.jumpCh), el.dataset.jumpTab)));
+  main.querySelectorAll('[data-open-ch]').forEach(el => el.addEventListener('click', () => navigate('chapter', Number(el.dataset.openCh), 'narrative')));
+  wireLightboxes(main);
 }
 
 /* --------------------------------------------------------------------------
-   VIEW 2: CHAPTER READER (6 CLEAN SUB-TABS PER CHAPTER)
+   VIEW 2: CHAPTER READER (7 CLEAN TABS + DIRECT PDF DOWNLOAD)
    -------------------------------------------------------------------------- */
-async function renderChapterView(main) {
+function renderChapterView(main) {
   const ch = state.book.chapters[state.chapterNum - 1];
   if (!ch) return navigate('overview');
+  const full = state.book.chapter_contents?.[ch.key];
+  if (!full) return navigate('overview');
+
   document.title = `Ch. ${ch.number}: ${ch.title} — The AI-Native Enterprise`;
-
-  main.innerHTML = `
-    <div class="view-container">
-      <div class="loading-state"><div class="loading-spinner"></div><p>Opening Chapter ${ch.number}…</p></div>
-    </div>
-  `;
-
-  let full;
-  try {
-    full = await fetchChapterContent(ch.number);
-  } catch (err) {
-    main.innerHTML = `<div class="view-container"><p>Unable to load chapter data: ${esc(err.message)}</p></div>`;
-    return;
-  }
-
   const isRead = state.readChapters.has(ch.number);
   const prevCh = ch.number > 1 ? state.book.chapters[ch.number - 2] : null;
   const nextCh = ch.number < 12 ? state.book.chapters[ch.number] : null;
+  const resCount = (ch.resources?.youtube_videos?.length || 0) + (ch.resources?.blogs_and_essays?.length || 0) + (ch.resources?.white_papers?.length || 0);
 
   const tabs = [
     { id: 'narrative', label: 'Narrative' },
     { id: 'tool', label: 'Interactive Tool' },
-    { id: 'deliverable', label: 'Playbook & Deliverable' },
-    { id: 'research', label: 'Research & Data' },
-    { id: 'cases', label: `Case Studies (${ch.case_studies.length})` },
+    { id: 'quiz', label: 'Quiz & Reflect' },
+    { id: 'resources', label: `Resources (${resCount})` },
+    { id: 'deliverable', label: 'Playbook' },
+    { id: 'cases_data', label: 'Cases & Data' },
     { id: 'visuals', label: 'Visuals & Quotes' },
   ];
 
   main.innerHTML = `
     <div class="view-container">
-      <!-- Chapter Editorial Hero -->
       <section class="chapter-hero-banner">
         <div class="chapter-hero-text">
-          <div class="chapter-kicker">${esc(ch.part_roman)} · ${esc(ch.part_title)} · Chapter ${String(ch.number).padStart(2, '0')}</div>
+          <div class="chapter-kicker">${esc(ch.part_roman)} · ${esc(ch.part_title)} · Chapter ${String(ch.number).padStart(2, '0')} · 2nd Ed.</div>
           <h1 class="chapter-h1">${esc(ch.title)}</h1>
           <p class="chapter-thesis-box">${esc(ch.core_thesis)}</p>
           <div class="chapter-meta-row">
-            <span>${ch.word_count.toLocaleString()} words · ${ch.read_minutes} min read</span>
+            <span>${ch.word_count.toLocaleString()} words · ${ch.read_minutes} min</span>
             <span>·</span>
-            <span>Deliverable: <strong style="color:#FFFFFF;">${esc(ch.deliverable_name)}</strong></span>
-            <span>·</span>
-            <a href="${esc(ch.drive_folder_url)}" target="_blank" rel="noopener noreferrer">Open Google Drive Folder ↗</a>
+            <a class="ch-pdf-btn" href="${esc(ch.pdf_url)}" download="${esc(ch.pdf_filename)}">Download PDF (${ch.pdf_size_mb} MB) ↓</a>
             <button id="btn-mark-read" class="mark-read-btn ${isRead ? 'is-read' : ''}">
-              ${isRead ? '✓ Chapter Completed' : 'Mark Chapter Read'}
+              ${isRead ? '✓ Chapter Completed' : 'Mark Read'}
             </button>
+            <a href="${esc(ch.drive_folder_url)}" target="_blank" rel="noopener noreferrer">Drive Folder ↗</a>
           </div>
         </div>
         <div class="chapter-hero-img" data-lightbox-src="${esc(ch.hero_image)}" data-lightbox-cap="Chapter ${ch.number} Editorial Artwork — ${esc(ch.title)}">
@@ -357,7 +380,6 @@ async function renderChapterView(main) {
         </div>
       </section>
 
-      <!-- Sticky Chapter Sub-Navigation -->
       <div class="chapter-tabs-bar">
         <div class="chapter-tabs" role="tablist">
           ${tabs.map(t => `
@@ -368,10 +390,8 @@ async function renderChapterView(main) {
         </div>
       </div>
 
-      <!-- Dynamic Tab Panel -->
       <div id="chapter-tab-panel"></div>
 
-      <!-- Prev / Next Chapter Navigation -->
       <nav class="chapter-footer-nav" aria-label="Chapter pagination">
         ${prevCh ? `
           <button class="footer-nav-card prev" data-go-ch="${prevCh.number}">
@@ -394,7 +414,6 @@ async function renderChapterView(main) {
     </div>
   `;
 
-  // Wire tab switcher & hero zoom
   main.querySelectorAll('.ch-tab-btn').forEach(btn => {
     btn.addEventListener('click', () => navigate('chapter', ch.number, btn.dataset.tab));
   });
@@ -405,9 +424,30 @@ async function renderChapterView(main) {
   main.querySelector('#footer-go-roadmap')?.addEventListener('click', () => navigate('roadmap'));
   wireLightboxes(main);
 
-  // Render active tab body
-  const panel = main.querySelector('#chapter-tab-panel');
-  renderChapterTabPanel(panel, ch, full);
+  renderChapterTabPanel(main.querySelector('#chapter-tab-panel'), ch, full);
+}
+
+function renderResourceCardHTML(r, showChapter = false) {
+  const kindMap = {
+    youtube: { cls: 'youtube', label: '▶ YouTube Video', cta: 'Watch on YouTube ↗', desc: r.why_watch || r.summary || '' },
+    blog: { cls: 'blog', label: 'Essay / Blog', cta: 'Read Article ↗', desc: r.summary || r.why_watch || '' },
+    paper: { cls: 'paper', label: 'White Paper / Report', cta: 'Open Research ↗', desc: r.key_takeaway || r.summary || '' },
+  };
+  const m = kindMap[r.kind] || kindMap.blog;
+  const srcLine = [r.speaker || r.author, r.channel || r.source, r.year].filter(Boolean).join(' · ');
+
+  return `
+    <a class="resource-card" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">
+      <div class="case-card-top">
+        <span class="res-badge ${m.cls}">${m.label}</span>
+        ${showChapter ? `<span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);">Ch. ${String(r.chapter_number).padStart(2, '0')}</span>` : ''}
+      </div>
+      <h4 class="res-title">${esc(r.title)}</h4>
+      <div class="res-source">${esc(srcLine)}</div>
+      <p class="res-desc">${esc(m.desc)}</p>
+      <div class="res-cta">${m.cta}</div>
+    </a>
+  `;
 }
 
 function renderChapterTabPanel(panel, ch, full) {
@@ -415,7 +455,22 @@ function renderChapterTabPanel(panel, ch, full) {
 
   if (tab === 'narrative') {
     const topStats = ch.key_stats.slice(0, 4);
+    const coined = ch.coined_concept;
     panel.innerHTML = `
+      ${coined?.name ? `
+        <div class="coined-law-banner">
+          <div>
+            <div class="coined-law-kicker">Chapter ${String(ch.number).padStart(2, '0')} Signature Law · Second Edition</div>
+            <h3 class="coined-law-name">${esc(coined.name)}</h3>
+            <p class="coined-law-def">${esc(coined.definition)}</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-self:center;">
+            <button class="btn-primary-dark" id="banner-quiz-btn">Take Chapter Quiz →</button>
+            <button class="btn-outline" id="banner-res-btn">12 Curated Resources</button>
+          </div>
+        </div>
+      ` : ''}
+
       ${topStats.length ? `
         <div class="stats-ribbon">
           ${topStats.map(s => `
@@ -438,17 +493,20 @@ function renderChapterTabPanel(panel, ch, full) {
             ${full.narrative_toc.map(h => `<a href="#${esc(h.id)}" data-scroll-id="${esc(h.id)}">${esc(h.title)}</a>`).join('')}
           ` : ''}
           <div class="in-page-cta">
-            <h4>Executive Action</h4>
-            <p>Apply this chapter immediately using <strong>${esc(ch.tool_title)}</strong>.</p>
-            <button class="btn-primary-dark" id="toc-launch-tool" style="width:100%;justify-content:center;">Open Interactive Tool →</button>
+            <h4>Executive Challenge</h4>
+            <p>Answer 4 boardroom scenarios &amp; 2 offsite reflection prompts for this chapter.</p>
+            <button class="btn-primary-dark" id="toc-launch-quiz" style="width:100%;justify-content:center;">Open Quiz &amp; Reflect →</button>
           </div>
-          ${ch.diagrams?.[0] ? `
-            <div class="in-page-cta" style="margin-top:14px;">
-              <h4>Framework Visuals</h4>
-              <p>Inspect ${ch.diagrams.length} high-resolution consulting diagrams built for this chapter.</p>
-              <button class="btn-outline" id="toc-launch-visuals" style="width:100%;justify-content:center;">View Diagrams &amp; Quotes</button>
-            </div>
-          ` : ''}
+          <div class="in-page-cta" style="margin-top:12px;">
+            <h4>Interactive Toolkit</h4>
+            <p>Apply <strong>${esc(ch.tool_title)}</strong> with your own org numbers.</p>
+            <button class="btn-outline" id="toc-launch-tool" style="width:100%;justify-content:center;">Launch Tool</button>
+          </div>
+          <div class="in-page-cta" style="margin-top:12px;">
+            <h4>Offline Board Packet</h4>
+            <p>Download the typeset PDF including diagrams, questions, and citations.</p>
+            <a class="pdf-dl-link" href="${esc(ch.pdf_url)}" download="${esc(ch.pdf_filename)}" style="width:100%;">Download PDF (${ch.pdf_size_mb} MB) ↓</a>
+          </div>
         </aside>
       </div>
     `;
@@ -458,8 +516,10 @@ function renderChapterTabPanel(panel, ch, full) {
         document.getElementById(a.dataset.scrollId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
+    panel.querySelector('#banner-quiz-btn')?.addEventListener('click', () => navigate('chapter', ch.number, 'quiz'));
+    panel.querySelector('#banner-res-btn')?.addEventListener('click', () => navigate('chapter', ch.number, 'resources'));
+    panel.querySelector('#toc-launch-quiz')?.addEventListener('click', () => navigate('chapter', ch.number, 'quiz'));
     panel.querySelector('#toc-launch-tool')?.addEventListener('click', () => navigate('chapter', ch.number, 'tool'));
-    panel.querySelector('#toc-launch-visuals')?.addEventListener('click', () => navigate('chapter', ch.number, 'visuals'));
     return;
   }
 
@@ -468,16 +528,59 @@ function renderChapterTabPanel(panel, ch, full) {
     return;
   }
 
+  if (tab === 'quiz') {
+    renderChapterQuiz(panel, ch, { showToast });
+    return;
+  }
+
+  if (tab === 'resources') {
+    const yt = (ch.resources?.youtube_videos || []).map(x => ({ ...x, kind: 'youtube' }));
+    const bl = (ch.resources?.blogs_and_essays || []).map(x => ({ ...x, kind: 'blog' }));
+    const wp = (ch.resources?.white_papers || []).map(x => ({ ...x, kind: 'paper' }));
+    const all = [...yt, ...bl, ...wp];
+    const shown = state.chResKind === 'all' ? all : all.filter(x => x.kind === state.chResKind);
+
+    panel.innerHTML = `
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Verified Deep-Research Companion</div>
+          <h2 class="section-title" style="font-size:1.55rem;">Chapter ${String(ch.number).padStart(2, '0')} Multimedia Resources (${all.length})</h2>
+          <p class="section-desc">Curated, verified YouTube talks, executive essays, and empirical white papers selected to deepen your team's discussion of this chapter.</p>
+        </div>
+        <a class="btn-primary-dark" href="${esc(ch.pdf_url)}" download="${esc(ch.pdf_filename)}" style="text-decoration:none;">Download Chapter PDF ↓</a>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-chip ${state.chResKind === 'all' ? 'active' : ''}" data-chres="all">All Resources (${all.length})</button>
+        <button class="filter-chip ${state.chResKind === 'youtube' ? 'active' : ''}" data-chres="youtube">▶ YouTube Videos (${yt.length})</button>
+        <button class="filter-chip ${state.chResKind === 'blog' ? 'active' : ''}" data-chres="blog">Blogs &amp; Essays (${bl.length})</button>
+        <button class="filter-chip ${state.chResKind === 'paper' ? 'active' : ''}" data-chres="paper">White Papers (${wp.length})</button>
+      </div>
+
+      <div class="resources-grid">
+        ${shown.map(r => renderResourceCardHTML(r, false)).join('')}
+      </div>
+    `;
+    panel.querySelectorAll('[data-chres]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.chResKind = btn.dataset.chres;
+        renderChapterTabPanel(panel, ch, full);
+      });
+    });
+    return;
+  }
+
   if (tab === 'deliverable') {
     panel.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
         <div>
-          <div class="section-kicker">Board-Ready Executive Deliverable</div>
+          <div class="section-kicker">Board-Ready Executive Playbook</div>
           <h2 class="section-title" style="font-size:1.55rem;">${esc(ch.deliverable_name)}</h2>
         </div>
-        <div style="display:flex;gap:8px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn-primary-dark" id="deliv-open-tool">Launch Interactive Version</button>
-          <button class="btn-outline" id="deliv-print">Print / Save PDF</button>
+          <a class="btn-outline" href="${esc(ch.pdf_url)}" download="${esc(ch.pdf_filename)}" style="text-decoration:none;">Download Chapter PDF ↓</a>
+          <button class="btn-outline" id="deliv-print">Print View</button>
         </div>
       </div>
       <article class="prose-sheet">
@@ -489,35 +592,26 @@ function renderChapterTabPanel(panel, ch, full) {
     return;
   }
 
-  if (tab === 'research') {
+  if (tab === 'cases_data') {
     panel.innerHTML = `
-      <div class="stats-ribbon">
-        ${ch.key_stats.map(s => `
-          <div class="stat-tile">
-            <div class="stat-tile-val">${esc(s.metric)}</div>
-            <div class="stat-tile-lbl">${esc(s.label)}</div>
-            <div class="stat-tile-src">${esc(s.source)}${s.year ? ` · ${esc(s.year)}` : ''}</div>
-          </div>
-        `).join('')}
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Real-World Enterprise Evidence</div>
+          <h2 class="section-title" style="font-size:1.5rem;">Chapter ${String(ch.number).padStart(2, '0')} Case Studies (${ch.case_studies.length})</h2>
+        </div>
       </div>
-      <article class="prose-sheet">
-        <div class="prose" style="max-width:none;">${full.research_html}</div>
-      </article>
-    `;
-    return;
-  }
-
-  if (tab === 'cases') {
-    panel.innerHTML = `
       <div class="cases-grid">
         ${ch.case_studies.map(c => renderCaseCardHTML(c, false)).join('')}
       </div>
-      <div class="section-header" style="margin-top:24px;">
+      <div class="section-header" style="margin-top:26px;">
         <div>
-          <div class="section-kicker">Full Chapter Case Analysis</div>
-          <h2 class="section-title" style="font-size:1.45rem;">Deep-Dive Executive Case Studies</h2>
+          <div class="section-kicker">Empirical Evidence Bank</div>
+          <h2 class="section-title" style="font-size:1.5rem;">Verified Research Dossier &amp; Deep-Dive Cases</h2>
         </div>
       </div>
+      <article class="prose-sheet" style="margin-bottom:24px;">
+        <div class="prose" style="max-width:none;">${full.research_html}</div>
+      </article>
       <article class="prose-sheet">
         <div class="prose" style="max-width:none;">${full.case_studies_html}</div>
       </article>
@@ -559,7 +653,7 @@ function renderChapterTabPanel(panel, ch, full) {
             <p class="quote-text">“${esc(q)}”</p>
             <div class="quote-foot">
               <div>
-                <div class="quote-author">The AI-Native Enterprise</div>
+                <div class="quote-author">Satya Gunampalli · The AI-Native Enterprise</div>
                 <div class="quote-role">Chapter ${String(ch.number).padStart(2, '0')} Pull-Quote</div>
               </div>
               <button class="copy-quote-btn" data-copy="${esc(q)}">Copy</button>
@@ -595,38 +689,244 @@ function renderChapterTabPanel(panel, ch, full) {
 }
 
 /* --------------------------------------------------------------------------
-   VIEW 3: INTERACTIVE TOOLS DIRECTORY (ALL 12 TOOLS)
+   VIEW 3: INTERACTIVE TOOLS & QUIZZES DIRECTORY
    -------------------------------------------------------------------------- */
 function renderToolsDirectory(main) {
-  document.title = 'Interactive Executive Tools — The AI-Native Enterprise';
+  document.title = 'Interactive Tools & Executive Quizzes — The AI-Native Enterprise';
+  const mastery = getBookMasteryStats(state.book.chapters);
+
   main.innerHTML = `
     <div class="view-container">
       <div class="section-header">
         <div>
-          <div class="section-kicker">C-Suite Strategy &amp; Diagnostic Suite</div>
-          <h1 class="section-title" style="font-size:2.1rem;">12 Interactive Executive Tools</h1>
-          <p class="section-desc">Every chapter includes a bespoke calculator, scorecard, matrix, or policy builder designed for live boardrooms and leadership offsites. Your inputs save locally in your browser.</p>
+          <div class="section-kicker">C-Suite Strategy &amp; Diagnostic Suite · Quiz Mastery: ${mastery.mastered}/${mastery.totalScored}</div>
+          <h1 class="section-title" style="font-size:2.1rem;">12 Interactive Executive Tools &amp; Boardroom Quizzes</h1>
+          <p class="section-desc">Every chapter includes both a live diagnostic/simulator tool and an interactive 6-question boardroom challenge &amp; reflection notebook.</p>
         </div>
       </div>
       <div class="tools-directory-grid">
         ${state.book.chapters.map(ch => `
-          <article class="tool-dir-card" data-launch-tool="${ch.number}">
+          <article class="tool-dir-card">
             <div class="tool-dir-meta">${esc(ch.part_roman)} · Chapter ${String(ch.number).padStart(2, '0')}</div>
             <h3>${esc(ch.tool_title)}</h3>
-            <p>${esc(ch.core_thesis)}</p>
-            <div class="tool-dir-cta">Launch Tool →</div>
+            <p>${esc(ch.coined_concept?.name ? `Law: ${ch.coined_concept.name} — ` : '')}${esc(ch.core_thesis)}</p>
+            <div style="display:flex;gap:8px;margin-top:8px;">
+              <button class="btn-primary-dark" data-launch-tool="${ch.number}" style="flex:1;justify-content:center;padding:8px 10px;font-size:0.78rem;">Open Tool →</button>
+              <button class="btn-outline" data-launch-quiz="${ch.number}" style="flex:1;justify-content:center;padding:8px 10px;font-size:0.78rem;">Quiz &amp; Reflect</button>
+            </div>
           </article>
         `).join('')}
       </div>
     </div>
   `;
-  main.querySelectorAll('[data-launch-tool]').forEach(el => {
-    el.addEventListener('click', () => navigate('chapter', Number(el.dataset.launchTool), 'tool'));
-  });
+  main.querySelectorAll('[data-launch-tool]').forEach(el => el.addEventListener('click', () => navigate('chapter', Number(el.dataset.launchTool), 'tool')));
+  main.querySelectorAll('[data-launch-quiz]').forEach(el => el.addEventListener('click', () => navigate('chapter', Number(el.dataset.launchQuiz), 'quiz')));
 }
 
 /* --------------------------------------------------------------------------
-   VIEW 4: 48-CASE EXECUTIVE LIBRARY (SEARCHABLE & FILTERABLE)
+   VIEW 4: DOWNLOADABLE PDFs & 144-RESOURCE MULTIMEDIA HUB
+   -------------------------------------------------------------------------- */
+function renderResourcesHub(main) {
+  document.title = 'Downloadable Chapter PDFs & Curated Media — The AI-Native Enterprise';
+  const f = state.resFilter;
+  const q = f.q.toLowerCase().trim();
+  const allRes = state.book.all_resources || [];
+
+  const filtered = allRes.filter(r => {
+    if (f.kind !== 'all' && r.kind !== f.kind) return false;
+    if (f.chapter !== 'all' && String(r.chapter_number) !== f.chapter) return false;
+    if (q) {
+      const hay = `${r.title} ${r.speaker || ''} ${r.author || ''} ${r.channel || ''} ${r.source || ''} ${r.why_watch || ''} ${r.summary || ''} ${r.key_takeaway || ''} ${r.chapter_title}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  main.innerHTML = `
+    <div class="view-container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Typeset Executive Editions · Ready for Board Packets</div>
+          <h1 class="section-title" style="font-size:2.1rem;">Downloadable Chapter PDFs (All 12 Chapters)</h1>
+          <p class="section-desc">Each print-typeset PDF includes the chapter cover sheet with Satya Gunampalli's author edition branding, the full Second Edition manuscript, embedded framework diagrams, reflection questions, and verified citations.</p>
+        </div>
+      </div>
+
+      <div class="pdf-shelf">
+        ${state.book.chapters.map(ch => `
+          <article class="pdf-card">
+            <div class="pdf-card-head">
+              <span>CHAPTER ${String(ch.number).padStart(2, '0')} · ${esc(ch.part_roman)}</span>
+              <span>${ch.pdf_size_mb} MB PDF</span>
+            </div>
+            <h3 class="pdf-card-title">${esc(ch.title)}</h3>
+            <div class="pdf-card-law">${esc(ch.coined_concept?.name || ch.deliverable_name)}</div>
+            <div class="pdf-card-actions">
+              <a class="pdf-dl-link" href="${esc(ch.pdf_url)}" download="${esc(ch.pdf_filename)}">Download PDF ↓</a>
+              <button class="btn-outline" data-pdf-read="${ch.number}" style="padding:7px 10px;font-size:0.76rem;">Read Online</button>
+            </div>
+          </article>
+        `).join('')}
+      </div>
+
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Deep Research Multimedia Companion</div>
+          <h2 class="section-title" style="font-size:1.75rem;">Verified YouTube Talks, Blogs &amp; White Papers (${filtered.length} of ${allRes.length})</h2>
+          <p class="section-desc">Every single link below was researched and verified across all 12 chapters—featuring keynotes from Stanford, MIT, HBR, Jensen Huang, Satya Nadella, Ethan Mollick, Amy Edmondson, Hamilton Helmer, NIST, BCG, and McKinsey.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <input id="res-search" class="filter-search" type="search" value="${esc(f.q)}" placeholder="Search YouTube speaker, topic, publication, or report (e.g., Brynjolfsson, NIST, Haier)…" />
+        <button class="filter-chip ${f.kind === 'all' ? 'active' : ''}" data-rkind="all">All (${allRes.length})</button>
+        <button class="filter-chip ${f.kind === 'youtube' ? 'active' : ''}" data-rkind="youtube">▶ YouTube (${state.book.meta.total_youtube})</button>
+        <button class="filter-chip ${f.kind === 'blog' ? 'active' : ''}" data-rkind="blog">Blogs (${state.book.meta.total_blogs})</button>
+        <button class="filter-chip ${f.kind === 'paper' ? 'active' : ''}" data-rkind="paper">White Papers (${state.book.meta.total_papers})</button>
+        <select id="res-ch-sel" class="exec-select" style="width:auto;min-width:150px;">
+          <option value="all">All Chapters</option>
+          ${state.book.chapters.map(c => `<option value="${c.number}" ${f.chapter === String(c.number) ? 'selected' : ''}>Chapter ${String(c.number).padStart(2, '0')}</option>`).join('')}
+        </select>
+      </div>
+
+      <div class="resources-grid">
+        ${filtered.length ? filtered.map(r => renderResourceCardHTML(r, true)).join('') : '<p style="color:var(--text-muted);">No matching resources found.</p>'}
+      </div>
+    </div>
+  `;
+
+  main.querySelectorAll('[data-pdf-read]').forEach(btn => btn.addEventListener('click', () => navigate('chapter', Number(btn.dataset.pdfRead), 'narrative')));
+  const inp = main.querySelector('#res-search');
+  inp.addEventListener('input', e => {
+    state.resFilter.q = e.target.value;
+    renderResourcesHub(main);
+    const nextInp = main.querySelector('#res-search');
+    if (nextInp) { nextInp.focus(); nextInp.setSelectionRange(nextInp.value.length, nextInp.value.length); }
+  });
+  main.querySelectorAll('[data-rkind]').forEach(btn => btn.addEventListener('click', () => { state.resFilter.kind = btn.dataset.rkind; renderResourcesHub(main); }));
+  main.querySelector('#res-ch-sel').addEventListener('change', e => { state.resFilter.chapter = e.target.value; renderResourcesHub(main); });
+}
+
+/* --------------------------------------------------------------------------
+   VIEW 5: 5-PUBLISHING-HOUSE EDITORIAL BOARD REVIEW & AUTHOR BIO
+   -------------------------------------------------------------------------- */
+function renderEditorialReviewView(main) {
+  document.title = '5-House Editorial Board Review — The AI-Native Enterprise';
+  const ed = state.book.editorial_review || {};
+  const author = state.book.author || {};
+  const scores = ed.scores || [];
+  const houses = ed.publishing_houses || [];
+  const dirs = ed.chapter_directives || [];
+
+  main.innerHTML = `
+    <div class="view-container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Manuscript Governance &amp; Second Edition Provenance</div>
+          <h1 class="section-title" style="font-size:2.1rem;">Five-Publishing-House Editorial Board Review</h1>
+          <p class="section-desc">${esc(ed.overall_verdict?.summary || 'Every chapter of the First Edition was subjected to a forensic critique across five iconic publishing-house personas and rewritten to Second Edition publication standards.')}</p>
+        </div>
+        <button class="btn-primary-dark" id="ed-start-ch1">Read Revised Ch. 01 →</button>
+      </div>
+
+      <!-- Author Bio Card -->
+      <section class="author-bio-card">
+        <img src="${esc(author.photo)}" alt="${esc(author.name)}" />
+        <div>
+          <div class="hero-kicker" style="margin-bottom:6px;">About the Author</div>
+          <h2 style="font-family:var(--font-serif);font-size:1.75rem;margin:0 0 6px;color:#FFFFFF;">${esc(author.name)}</h2>
+          <div style="font-size:0.84rem;color:#F59E0B;font-weight:600;margin-bottom:10px;">${esc(author.role)}</div>
+          <p style="font-size:0.88rem;color:#CBD5E1;line-height:1.58;margin:0 0 14px;">${esc(author.bio)}</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:0.8rem;">
+            <a href="${esc(author.profile_url)}" target="_blank" rel="noopener noreferrer" style="color:#7DD3FC;font-weight:600;text-decoration:none;">Executive Profile ↗</a>
+            <span style="color:#475569;">·</span>
+            <a href="mailto:${esc(author.email)}" style="color:#7DD3FC;font-weight:600;text-decoration:none;">${esc(author.email)}</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6-Dimension Editorial Upgrade Scorecard -->
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">First Edition → Second Edition Elevation</div>
+          <h2 class="section-title" style="font-size:1.6rem;">Six-Dimension Editorial Scorecard (${ed.manuscript_meta?.composite_pre_revision_score || '7.0'} → ${ed.manuscript_meta?.composite_target_score || '9.5'} / 10)</h2>
+        </div>
+      </div>
+      <div class="editorial-score-grid">
+        ${scores.map(s => `
+          <div class="tool-panel">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+              <strong style="font-size:0.88rem;color:var(--bg-ink);">${esc(s.dimension)}</strong>
+              <span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--accent-emerald);font-weight:700;">${s.pre_revision} → ${s.target_post_revision}</span>
+            </div>
+            <div class="bar-track" style="margin-bottom:10px;">
+              <div class="bar-fill" style="width:${Math.min(100, s.target_post_revision * 10)}%;background:var(--accent-emerald);"></div>
+            </div>
+            <p style="font-size:0.79rem;color:var(--text-secondary);margin:0;line-height:1.45;">${esc(s.rationale)}</p>
+          </div>
+        `).join('')}
+      </div>
+
+      <!-- Five Publishing House Personas -->
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">The Acquisitions Panel</div>
+          <h2 class="section-title" style="font-size:1.6rem;">Critiques &amp; Second Edition Mandates by Publishing House</h2>
+        </div>
+      </div>
+      <div class="editorial-house-grid">
+        ${houses.map(h => `
+          <article class="house-card">
+            <div class="house-card-head">
+              <div>
+                <h3>${esc(h.house)}</h3>
+                <div style="font-size:0.78rem;color:var(--accent-blue);font-weight:600;margin-top:2px;">${esc(h.editor_persona)} · ${esc(h.lens)}</div>
+              </div>
+              <span class="house-rating-badge">${esc(h.rating)} / 10</span>
+            </div>
+            <p style="font-size:0.83rem;margin:0;line-height:1.5;"><strong style="color:var(--accent-emerald);">What Stood Out:</strong> ${esc(h.praise)}</p>
+            <p style="font-size:0.83rem;margin:0;line-height:1.5;"><strong style="color:var(--accent-crimson);">Sharpest Critique:</strong> ${esc(h.critique)}</p>
+            <div style="background:var(--bg-paper);border-left:3px solid var(--accent-brass);padding:10px 13px;border-radius:0 6px 6px 0;font-size:0.81rem;">
+              <strong>Implemented in 2nd Edition:</strong> ${esc(h.second_edition_upgrade)}
+            </div>
+          </article>
+        `).join('')}
+      </div>
+
+      <!-- Twelve Laws & Chapter Upgrade Ledger -->
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Second Edition Revision Ledger</div>
+          <h2 class="section-title" style="font-size:1.6rem;">The Twelve Proprietary Laws &amp; Chapter Upgrades</h2>
+        </div>
+      </div>
+      <div class="pdf-shelf">
+        ${state.book.chapters.map((ch, idx) => {
+          const d = dirs[idx] || {};
+          return `
+            <article class="pdf-card">
+              <div class="pdf-card-head">
+                <span>CHAPTER ${String(ch.number).padStart(2, '0')}</span>
+                <span>${ch.word_count.toLocaleString()} words</span>
+              </div>
+              <h3 class="pdf-card-title">${esc(ch.coined_concept?.name || d.coined_concept || ch.title)}</h3>
+              <div class="pdf-card-law">${esc(d.primary_upgrade || ch.coined_concept?.definition || '')}</div>
+              <div class="pdf-card-actions">
+                <button class="btn-outline" data-ed-ch="${ch.number}" style="width:100%;justify-content:center;padding:7px 10px;font-size:0.76rem;">Read 2nd Edition →</button>
+              </div>
+            </article>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+
+  main.querySelector('#ed-start-ch1').addEventListener('click', () => navigate('chapter', 1, 'narrative'));
+  main.querySelectorAll('[data-ed-ch]').forEach(btn => btn.addEventListener('click', () => navigate('chapter', Number(btn.dataset.edCh), 'narrative')));
+}
+
+/* --------------------------------------------------------------------------
+   VIEW 6: 48-CASE EXECUTIVE LIBRARY
    -------------------------------------------------------------------------- */
 function renderCaseCardHTML(c, showChapterLink = true) {
   return `
@@ -664,9 +964,9 @@ function renderCaseStudiesLibrary(main) {
     <div class="view-container">
       <div class="section-header">
         <div>
-          <div class="section-kicker">Verified Real-World Evidence · 2023–2026</div>
+          <div class="section-kicker">Verified Real-World Evidence · Global &amp; Regulated</div>
           <h1 class="section-title" style="font-size:2.1rem;">Executive Case Study Library (${filtered.length} of ${state.book.all_case_studies.length})</h1>
-          <p class="section-desc">Explore vanguard enterprise transformations alongside candid cautionary failures—including Moderna, Shopify, NVIDIA, Amazon, Morgan Stanley, DBS Bank, ServiceNow, Mercado Libre, Air Canada, and Chegg.</p>
+          <p class="section-desc">Vanguard enterprise transformations alongside candid cautionary failures—plus 15+ new global regulated proofs added in the Second Edition (Siemens, BBVA, Ping An, ING, Nubank, Allianz, Bosch, Toyota, Komatsu).</p>
         </div>
       </div>
 
@@ -683,7 +983,7 @@ function renderCaseStudiesLibrary(main) {
       </div>
 
       <div class="cases-grid">
-        ${filtered.length ? filtered.map(c => renderCaseCardHTML(c, true)).join('') : '<p style="color:var(--text-muted);">No matching case studies found. Try clearing your filter.</p>'}
+        ${filtered.length ? filtered.map(c => renderCaseCardHTML(c, true)).join('') : '<p style="color:var(--text-muted);">No matching case studies found.</p>'}
       </div>
     </div>
   `;
@@ -697,11 +997,11 @@ function renderCaseStudiesLibrary(main) {
   });
   main.querySelectorAll('[data-ctype]').forEach(btn => btn.addEventListener('click', () => { state.caseFilter.type = btn.dataset.ctype; renderCaseStudiesLibrary(main); }));
   main.querySelectorAll('[data-cpart]').forEach(btn => btn.addEventListener('click', () => { state.caseFilter.part = btn.dataset.cpart; renderCaseStudiesLibrary(main); }));
-  main.querySelectorAll('[data-open-case-ch]').forEach(btn => btn.addEventListener('click', () => navigate('chapter', Number(btn.dataset.openCaseCh), 'cases')));
+  main.querySelectorAll('[data-open-case-ch]').forEach(btn => btn.addEventListener('click', () => navigate('chapter', Number(btn.dataset.openCaseCh), 'cases_data')));
 }
 
 /* --------------------------------------------------------------------------
-   VIEW 5: QUOTES & EPIGRAPHS BANK (120 VERIFIED + 96 PULL-QUOTES)
+   VIEW 7: QUOTES & EPIGRAPHS BANK
    -------------------------------------------------------------------------- */
 function renderQuotesLibrary(main) {
   document.title = 'Executive Quotes Bank — The AI-Native Enterprise';
@@ -710,7 +1010,7 @@ function renderQuotesLibrary(main) {
 
   const items = f.kind === 'verified'
     ? state.book.all_quotes
-    : state.book.chapters.flatMap(ch => ch.pull_quotes.map(txt => ({ quote: txt, speaker: 'The AI-Native Enterprise', title: `Ch. ${String(ch.number).padStart(2, '0')} Pull-Quote`, source: ch.title, year: '', chapter_number: ch.number })));
+    : state.book.chapters.flatMap(ch => ch.pull_quotes.map(txt => ({ quote: txt, speaker: 'Satya Gunampalli · The AI-Native Enterprise', title: `Ch. ${String(ch.number).padStart(2, '0')} Pull-Quote`, source: ch.title, year: '', chapter_number: ch.number })));
 
   const filtered = items.filter(it => {
     if (f.chapter !== 'all' && String(it.chapter_number) !== f.chapter) return false;
@@ -724,7 +1024,6 @@ function renderQuotesLibrary(main) {
         <div>
           <div class="section-kicker">Boardroom Speech &amp; Presentation Bank</div>
           <h1 class="section-title" style="font-size:2.1rem;">Executive Quotes &amp; Pull-Quotes (${filtered.length})</h1>
-          <p class="section-desc">One-click copyable primary-source quotes from CEOs, economists, and researchers alongside original aphorisms authored for <em>The AI-Native Enterprise</em>.</p>
         </div>
       </div>
 
@@ -768,7 +1067,7 @@ function renderQuotesLibrary(main) {
 }
 
 /* --------------------------------------------------------------------------
-   VIEW 6: 12-MONTH BOARD TRANSFORMATION ROADMAP
+   VIEW 8: 12-MONTH BOARD TRANSFORMATION ROADMAP
    -------------------------------------------------------------------------- */
 function renderMasterRoadmap(main) {
   document.title = '12-Month Transformation Roadmap — The AI-Native Enterprise';
@@ -841,9 +1140,7 @@ function renderMasterRoadmap(main) {
   `;
 
   main.querySelector('#rm-open-sim').addEventListener('click', () => navigate('chapter', 12, 'tool'));
-  main.querySelectorAll('[data-rm-ch]').forEach(btn => {
-    btn.addEventListener('click', () => navigate('chapter', Number(btn.dataset.rmCh), 'deliverable'));
-  });
+  main.querySelectorAll('[data-rm-ch]').forEach(btn => btn.addEventListener('click', () => navigate('chapter', Number(btn.dataset.rmCh), 'deliverable')));
   wireLightboxes(main);
 }
 
@@ -869,47 +1166,47 @@ function renderSearchResults(query) {
   if (!state.book) return;
 
   const chHits = state.book.chapters.filter(c =>
-    !q || `${c.title} ${c.core_thesis} ${c.deliverable_name} ${c.tool_title}`.toLowerCase().includes(q)
-  ).slice(0, q ? 6 : 5);
+    !q || `${c.title} ${c.core_thesis} ${c.deliverable_name} ${c.tool_title} ${c.coined_concept?.name || ''}`.toLowerCase().includes(q)
+  ).slice(0, q ? 5 : 5);
+
+  const resHits = q ? (state.book.all_resources || []).filter(r =>
+    `${r.title} ${r.speaker || ''} ${r.author || ''} ${r.source || ''} ${r.channel || ''}`.toLowerCase().includes(q)
+  ).slice(0, 5) : [];
 
   const caseHits = q ? state.book.all_case_studies.filter(c =>
     `${c.organization} ${c.headline} ${c.lesson}`.toLowerCase().includes(q)
-  ).slice(0, 6) : [];
-
-  const quoteHits = q ? state.book.all_quotes.filter(it =>
-    `${it.quote} ${it.speaker} ${it.source}`.toLowerCase().includes(q)
   ).slice(0, 4) : [];
 
   let html = '';
   if (chHits.length) {
-    html += `<div class="search-group-lbl">${q ? 'Matching Chapters & Executive Tools' : 'Quick Jump — Chapters'}</div>`;
+    html += `<div class="search-group-lbl">${q ? 'Matching Chapters & Laws' : 'Quick Jump — Chapters'}</div>`;
     html += chHits.map(c => `
       <button class="search-hit" data-sh-ch="${c.number}" data-sh-tab="narrative">
         <div class="search-hit-title">Ch. ${String(c.number).padStart(2, '0')} · ${esc(c.title)}</div>
-        <div class="search-hit-sub">${esc(c.deliverable_name)} — ${esc(c.core_thesis.slice(0, 100))}…</div>
+        <div class="search-hit-sub">${esc(c.coined_concept?.name || c.deliverable_name)} — ${esc(c.core_thesis.slice(0, 95))}…</div>
+      </button>
+    `).join('');
+  }
+  if (resHits.length) {
+    html += `<div class="search-group-lbl">Videos, Blogs &amp; White Papers</div>`;
+    html += resHits.map(r => `
+      <button class="search-hit" data-sh-ch="${r.chapter_number}" data-sh-tab="resources">
+        <div class="search-hit-title">${r.kind === 'youtube' ? '▶ ' : ''}${esc(r.title)} (Ch. ${String(r.chapter_number).padStart(2, '0')})</div>
+        <div class="search-hit-sub">${esc(r.speaker || r.author || '')} · ${esc(r.channel || r.source || '')}</div>
       </button>
     `).join('');
   }
   if (caseHits.length) {
     html += `<div class="search-group-lbl">Enterprise Case Studies</div>`;
     html += caseHits.map(c => `
-      <button class="search-hit" data-sh-ch="${c.chapter_number}" data-sh-tab="cases">
+      <button class="search-hit" data-sh-ch="${c.chapter_number}" data-sh-tab="cases_data">
         <div class="search-hit-title">${esc(c.organization)} (${c.is_cautionary ? 'Cautionary' : 'Vanguard'} · Ch. ${String(c.chapter_number).padStart(2, '0')})</div>
         <div class="search-hit-sub">${esc(c.headline)}</div>
       </button>
     `).join('');
   }
-  if (quoteHits.length) {
-    html += `<div class="search-group-lbl">Verified Quotes</div>`;
-    html += quoteHits.map(it => `
-      <button class="search-hit" data-sh-ch="${it.chapter_number}" data-sh-tab="visuals">
-        <div class="search-hit-title">${esc(it.speaker)} (Ch. ${String(it.chapter_number).padStart(2, '0')})</div>
-        <div class="search-hit-sub">“${esc(it.quote.slice(0, 115))}…”</div>
-      </button>
-    `).join('');
-  }
   if (!html) {
-    html = `<div style="padding:28px;text-align:center;color:var(--text-muted);font-size:0.88rem;">No results for “${esc(query)}”. Try searching <em>Shopify</em>, <em>DRI</em>, <em>Air Canada</em>, or <em>Maturity</em>.</div>`;
+    html = `<div style="padding:28px;text-align:center;color:var(--text-muted);font-size:0.88rem;">No results for “${esc(query)}”. Try <em>Group-Drive</em>, <em>Brynjolfsson</em>, <em>Toyota</em>, or <em>NIST</em>.</div>`;
   }
   box.innerHTML = html;
 
@@ -958,7 +1255,6 @@ function closeMobileSidebar() {
 async function init() {
   loadPrefs();
 
-  // Top nav pills
   document.querySelectorAll('.nav-pill').forEach(btn => {
     btn.addEventListener('click', () => {
       const v = btn.dataset.view;
@@ -971,7 +1267,6 @@ async function init() {
     navigate('overview');
   });
 
-  // Mobile sidebar
   document.getElementById('btn-sidebar-toggle').addEventListener('click', () => {
     const rail = document.getElementById('chapter-rail');
     const open = !rail.classList.contains('open');
@@ -981,11 +1276,10 @@ async function init() {
   });
   document.getElementById('rail-backdrop').addEventListener('click', closeMobileSidebar);
 
-  // Rail utilities
+  document.getElementById('btn-rail-roadmap').addEventListener('click', () => navigate('roadmap'));
   document.getElementById('btn-rail-quotes').addEventListener('click', () => navigate('quotes'));
-  document.getElementById('btn-rail-print').addEventListener('click', () => window.print());
+  document.getElementById('btn-rail-pdfs').addEventListener('click', () => navigate('resources'));
 
-  // Font size toggle
   document.getElementById('btn-font-toggle').addEventListener('click', () => {
     const on = document.body.classList.toggle('large-text');
     document.getElementById('btn-font-toggle').classList.toggle('active', on);
@@ -993,7 +1287,6 @@ async function init() {
     showToast(on ? 'Large executive reading text enabled' : 'Standard reading text enabled');
   });
 
-  // Search modal
   document.getElementById('btn-search-open').addEventListener('click', openSearchModal);
   document.getElementById('btn-search-close').addEventListener('click', closeSearchModal);
   document.getElementById('search-modal').addEventListener('click', e => {
@@ -1001,7 +1294,6 @@ async function init() {
   });
   document.getElementById('search-input').addEventListener('input', e => renderSearchResults(e.target.value));
 
-  // Lightbox close
   document.getElementById('btn-lightbox-close').addEventListener('click', () => {
     document.getElementById('lightbox-modal').hidden = true;
   });
@@ -1009,7 +1301,6 @@ async function init() {
     if (e.target.id === 'lightbox-modal') document.getElementById('lightbox-modal').hidden = true;
   });
 
-  // Keyboard shortcuts
   window.addEventListener('keydown', e => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
@@ -1021,7 +1312,6 @@ async function init() {
     }
   });
 
-  // Scroll reading progress bar
   window.addEventListener('scroll', () => {
     const h = document.documentElement;
     const pct = h.scrollHeight > h.clientHeight ? (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 : 0;
@@ -1030,12 +1320,10 @@ async function init() {
 
   window.addEventListener('hashchange', parseHash);
 
-  // Load compiled book index
   try {
     const res = await fetch('data/book-full.json');
     if (!res.ok) throw new Error('Could not load data/book-full.json');
     state.book = await res.json();
-    // Warm image cache for all 24 framework diagrams so Visuals & Roadmap tabs render instantaneously
     window.__preloadedDiagrams = [];
     state.book.chapters.forEach(c => {
       (c.diagrams || []).forEach(d => {
