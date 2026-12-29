@@ -94,7 +94,7 @@ function parseHash() {
     let tab = parts[2] || 'narrative';
     if (tab === 'cases' || tab === 'research') tab = 'cases_data';
     navigate('chapter', n, tab, false);
-  } else if (['overview', 'tools', 'resources', 'cases', 'quotes', 'roadmap', 'editorial'].includes(v)) {
+  } else if (['overview', 'tools', 'resources', 'cases', 'quotes', 'roadmap'].includes(v)) {
     navigate(v, state.chapterNum, state.chapterTab, false);
   } else {
     navigate('overview', 1, 'narrative', false);
@@ -159,7 +159,6 @@ function renderCurrentView() {
   else if (state.view === 'cases') renderCaseStudiesLibrary(main);
   else if (state.view === 'quotes') renderQuotesLibrary(main);
   else if (state.view === 'roadmap') renderMasterRoadmap(main);
-  else if (state.view === 'editorial') renderEditorialReviewView(main);
 }
 
 /* --------------------------------------------------------------------------
@@ -168,23 +167,22 @@ function renderCurrentView() {
 function renderOverview(main) {
   const b = state.book;
   const author = b.author || {};
-  const houses = b.editorial_review?.publishing_houses || [];
   const mastery = getBookMasteryStats(b.chapters);
-  document.title = 'The AI-Native Enterprise by Satya Gunampalli — Second Edition';
+  document.title = 'The AI-Native Enterprise by Satya Gunampalli — Executive Playbook';
 
   main.innerHTML = `
     <div class="view-container">
       <!-- Luxury Hardcover Book Cover Stage -->
       <section class="cover-stage">
         <div class="hardcover-wrap">
-          <button class="hardcover-book" data-lightbox-src="${esc(author.cover_image)}" data-lightbox-cap="The AI-Native Enterprise (Second Edition) by Satya Gunampalli — Hardcover Cover">
+          <button class="hardcover-book" data-lightbox-src="${esc(author.cover_image)}" data-lightbox-cap="The AI-Native Enterprise by Satya Gunampalli — Hardcover Cover">
             <img src="${esc(author.cover_image)}" alt="The AI-Native Enterprise hardcover book cover featuring Satya Gunampalli" />
           </button>
           <span class="cover-caption-hint">Click cover to inspect full jacket</span>
         </div>
 
         <div class="cover-right">
-          <div class="hero-kicker">Revised Second Edition · 5-House Editorial Board Upgraded</div>
+          <div class="hero-kicker">Executive Playbook · Interactive Companion Edition</div>
           <h1 class="hero-title">The AI-Native Enterprise</h1>
           <p class="hero-subtitle">An Executive Playbook for Rebuilding Your Organization — moving beyond bolt-on software toward twelve enduring laws of AI-native advantage.</p>
 
@@ -203,14 +201,14 @@ function renderOverview(main) {
           <div class="hero-actions">
             <button class="btn-primary" id="hero-start-reading">Read Chapter 01 →</button>
             <button class="btn-secondary-on-dark" id="hero-open-pdfs">Download Chapter PDFs</button>
-            <button class="btn-secondary-on-dark" id="hero-open-editorial">5-House Editorial Review</button>
+            <button class="btn-secondary-on-dark" id="hero-open-tools">Interactive Tools</button>
             <button class="btn-secondary-on-dark" id="hero-open-roadmap">12-Month Roadmap</button>
           </div>
 
           <div class="hero-metrics">
             <div>
               <span class="hero-metric-val">${(b.meta.manuscript_words / 1000).toFixed(1)}K</span>
-              <span class="hero-metric-lbl">2nd Ed. Words</span>
+              <span class="hero-metric-lbl">Manuscript Words</span>
             </div>
             <div>
               <span class="hero-metric-val">${b.meta.total_resources || 144}</span>
@@ -227,27 +225,6 @@ function renderOverview(main) {
           </div>
         </div>
       </section>
-
-      <!-- 5-Publishing-House Editorial Board Strip -->
-      ${houses.length ? `
-        <div class="section-header">
-          <div>
-            <div class="section-kicker">Peer-Reviewed Second Edition</div>
-            <h2 class="section-title">Audited by Five Publishing-House Editorial Lenses</h2>
-            <p class="section-desc">Every chapter was rewritten against forensic critiques from five publishing-house personas—introducing 12 proprietary laws, global regulated enterprise cases, and zero cross-chapter repetition.</p>
-          </div>
-          <button class="btn-outline" id="ov-go-editorial">Read Full 5-House Critique →</button>
-        </div>
-        <div class="houses-ribbon">
-          ${houses.map(h => `
-            <button class="house-mini-card" data-open-editorial="1">
-              <div class="house-mini-name">${esc(h.house)}</div>
-              <div class="house-mini-lens">${esc(h.lens)}</div>
-              <span class="house-mini-score">Pre: ${esc(h.rating)} → 2nd Ed. ✓</span>
-            </button>
-          `).join('')}
-        </div>
-      ` : ''}
 
       <!-- Executive Role-Based Fast Entry -->
       <div class="section-header">
@@ -282,9 +259,9 @@ function renderOverview(main) {
       <!-- Complete 4-Part Book Map -->
       <div class="section-header">
         <div>
-          <div class="section-kicker">Complete Book Architecture · Second Edition</div>
+          <div class="section-kicker">Complete Book Architecture</div>
           <h2 class="section-title">Four Parts, Twelve Chapters &amp; Twelve Proprietary Laws</h2>
-          <p class="section-desc">Each chapter pairs a rewritten narrative with a downloadable PDF, interactive executive tool, boardroom quiz &amp; reflection workbook, 12 verified YouTube/blog/white-paper links, and high-res diagrams.</p>
+          <p class="section-desc">Each chapter pairs a full executive narrative with a downloadable PDF, interactive diagnostic tool, boardroom quiz &amp; reflection workbook, 12 curated YouTube/blog/white-paper links, and high-res diagrams.</p>
         </div>
       </div>
 
@@ -302,7 +279,7 @@ function renderOverview(main) {
               return `
                 <article class="chapter-card" data-open-ch="${ch.number}">
                   <div class="chapter-card-thumb">
-                    <img src="${esc(ch.hero_image)}" alt="Chapter ${ch.number} editorial artwork" />
+                    <img src="${esc(ch.hero_image)}" alt="Chapter ${ch.number} artwork" />
                     <span class="chapter-card-num">CHAPTER ${String(ch.number).padStart(2, '0')} · PDF ↓</span>
                   </div>
                   <div class="chapter-card-body">
@@ -319,15 +296,29 @@ function renderOverview(main) {
           </div>
         </section>
       `).join('')}
+
+      <!-- About the Author -->
+      <section class="author-bio-card" style="margin-top:44px;margin-bottom:0;">
+        <img src="${esc(author.photo)}" alt="${esc(author.name)}" />
+        <div>
+          <div class="hero-kicker" style="margin-bottom:6px;">About the Author</div>
+          <h2 style="font-family:var(--font-serif);font-size:1.75rem;margin:0 0 6px;color:#FFFFFF;">${esc(author.name)}</h2>
+          <div style="font-size:0.84rem;color:#F59E0B;font-weight:600;margin-bottom:10px;">${esc(author.role)}</div>
+          <p style="font-size:0.88rem;color:#CBD5E1;line-height:1.58;margin:0 0 14px;">${esc(author.bio)}</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:0.8rem;">
+            <a href="${esc(author.profile_url)}" target="_blank" rel="noopener noreferrer" style="color:#7DD3FC;font-weight:600;text-decoration:none;">Executive Profile ↗</a>
+            <span style="color:#475569;">·</span>
+            <a href="mailto:${esc(author.email)}" style="color:#7DD3FC;font-weight:600;text-decoration:none;">${esc(author.email)}</a>
+          </div>
+        </div>
+      </section>
     </div>
   `;
 
   main.querySelector('#hero-start-reading').addEventListener('click', () => navigate('chapter', 1, 'narrative'));
   main.querySelector('#hero-open-pdfs').addEventListener('click', () => navigate('resources'));
-  main.querySelector('#hero-open-editorial').addEventListener('click', () => navigate('editorial'));
+  main.querySelector('#hero-open-tools').addEventListener('click', () => navigate('tools'));
   main.querySelector('#hero-open-roadmap').addEventListener('click', () => navigate('roadmap'));
-  main.querySelector('#ov-go-editorial')?.addEventListener('click', () => navigate('editorial'));
-  main.querySelectorAll('[data-open-editorial]').forEach(el => el.addEventListener('click', () => navigate('editorial')));
   main.querySelectorAll('[data-jump-ch]').forEach(el => el.addEventListener('click', () => navigate('chapter', Number(el.dataset.jumpCh), el.dataset.jumpTab)));
   main.querySelectorAll('[data-open-ch]').forEach(el => el.addEventListener('click', () => navigate('chapter', Number(el.dataset.openCh), 'narrative')));
   wireLightboxes(main);
@@ -808,125 +799,7 @@ function renderResourcesHub(main) {
 }
 
 /* --------------------------------------------------------------------------
-   VIEW 5: 5-PUBLISHING-HOUSE EDITORIAL BOARD REVIEW & AUTHOR BIO
-   -------------------------------------------------------------------------- */
-function renderEditorialReviewView(main) {
-  document.title = '5-House Editorial Board Review — The AI-Native Enterprise';
-  const ed = state.book.editorial_review || {};
-  const author = state.book.author || {};
-  const scores = ed.scores || [];
-  const houses = ed.publishing_houses || [];
-  const dirs = ed.chapter_directives || [];
-
-  main.innerHTML = `
-    <div class="view-container">
-      <div class="section-header">
-        <div>
-          <div class="section-kicker">Manuscript Governance &amp; Second Edition Provenance</div>
-          <h1 class="section-title" style="font-size:2.1rem;">Five-Publishing-House Editorial Board Review</h1>
-          <p class="section-desc">${esc(ed.overall_verdict?.summary || 'Every chapter of the First Edition was subjected to a forensic critique across five iconic publishing-house personas and rewritten to Second Edition publication standards.')}</p>
-        </div>
-        <button class="btn-primary-dark" id="ed-start-ch1">Read Revised Ch. 01 →</button>
-      </div>
-
-      <!-- Author Bio Card -->
-      <section class="author-bio-card">
-        <img src="${esc(author.photo)}" alt="${esc(author.name)}" />
-        <div>
-          <div class="hero-kicker" style="margin-bottom:6px;">About the Author</div>
-          <h2 style="font-family:var(--font-serif);font-size:1.75rem;margin:0 0 6px;color:#FFFFFF;">${esc(author.name)}</h2>
-          <div style="font-size:0.84rem;color:#F59E0B;font-weight:600;margin-bottom:10px;">${esc(author.role)}</div>
-          <p style="font-size:0.88rem;color:#CBD5E1;line-height:1.58;margin:0 0 14px;">${esc(author.bio)}</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:0.8rem;">
-            <a href="${esc(author.profile_url)}" target="_blank" rel="noopener noreferrer" style="color:#7DD3FC;font-weight:600;text-decoration:none;">Executive Profile ↗</a>
-            <span style="color:#475569;">·</span>
-            <a href="mailto:${esc(author.email)}" style="color:#7DD3FC;font-weight:600;text-decoration:none;">${esc(author.email)}</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6-Dimension Editorial Upgrade Scorecard -->
-      <div class="section-header">
-        <div>
-          <div class="section-kicker">First Edition → Second Edition Elevation</div>
-          <h2 class="section-title" style="font-size:1.6rem;">Six-Dimension Editorial Scorecard (${ed.manuscript_meta?.composite_pre_revision_score || '7.0'} → ${ed.manuscript_meta?.composite_target_score || '9.5'} / 10)</h2>
-        </div>
-      </div>
-      <div class="editorial-score-grid">
-        ${scores.map(s => `
-          <div class="tool-panel">
-            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
-              <strong style="font-size:0.88rem;color:var(--bg-ink);">${esc(s.dimension)}</strong>
-              <span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--accent-emerald);font-weight:700;">${s.pre_revision} → ${s.target_post_revision}</span>
-            </div>
-            <div class="bar-track" style="margin-bottom:10px;">
-              <div class="bar-fill" style="width:${Math.min(100, s.target_post_revision * 10)}%;background:var(--accent-emerald);"></div>
-            </div>
-            <p style="font-size:0.79rem;color:var(--text-secondary);margin:0;line-height:1.45;">${esc(s.rationale)}</p>
-          </div>
-        `).join('')}
-      </div>
-
-      <!-- Five Publishing House Personas -->
-      <div class="section-header">
-        <div>
-          <div class="section-kicker">The Acquisitions Panel</div>
-          <h2 class="section-title" style="font-size:1.6rem;">Critiques &amp; Second Edition Mandates by Publishing House</h2>
-        </div>
-      </div>
-      <div class="editorial-house-grid">
-        ${houses.map(h => `
-          <article class="house-card">
-            <div class="house-card-head">
-              <div>
-                <h3>${esc(h.house)}</h3>
-                <div style="font-size:0.78rem;color:var(--accent-blue);font-weight:600;margin-top:2px;">${esc(h.editor_persona)} · ${esc(h.lens)}</div>
-              </div>
-              <span class="house-rating-badge">${esc(h.rating)} / 10</span>
-            </div>
-            <p style="font-size:0.83rem;margin:0;line-height:1.5;"><strong style="color:var(--accent-emerald);">What Stood Out:</strong> ${esc(h.praise)}</p>
-            <p style="font-size:0.83rem;margin:0;line-height:1.5;"><strong style="color:var(--accent-crimson);">Sharpest Critique:</strong> ${esc(h.critique)}</p>
-            <div style="background:var(--bg-paper);border-left:3px solid var(--accent-brass);padding:10px 13px;border-radius:0 6px 6px 0;font-size:0.81rem;">
-              <strong>Implemented in 2nd Edition:</strong> ${esc(h.second_edition_upgrade)}
-            </div>
-          </article>
-        `).join('')}
-      </div>
-
-      <!-- Twelve Laws & Chapter Upgrade Ledger -->
-      <div class="section-header">
-        <div>
-          <div class="section-kicker">Second Edition Revision Ledger</div>
-          <h2 class="section-title" style="font-size:1.6rem;">The Twelve Proprietary Laws &amp; Chapter Upgrades</h2>
-        </div>
-      </div>
-      <div class="pdf-shelf">
-        ${state.book.chapters.map((ch, idx) => {
-          const d = dirs[idx] || {};
-          return `
-            <article class="pdf-card">
-              <div class="pdf-card-head">
-                <span>CHAPTER ${String(ch.number).padStart(2, '0')}</span>
-                <span>${ch.word_count.toLocaleString()} words</span>
-              </div>
-              <h3 class="pdf-card-title">${esc(ch.coined_concept?.name || d.coined_concept || ch.title)}</h3>
-              <div class="pdf-card-law">${esc(d.primary_upgrade || ch.coined_concept?.definition || '')}</div>
-              <div class="pdf-card-actions">
-                <button class="btn-outline" data-ed-ch="${ch.number}" style="width:100%;justify-content:center;padding:7px 10px;font-size:0.76rem;">Read 2nd Edition →</button>
-              </div>
-            </article>
-          `;
-        }).join('')}
-      </div>
-    </div>
-  `;
-
-  main.querySelector('#ed-start-ch1').addEventListener('click', () => navigate('chapter', 1, 'narrative'));
-  main.querySelectorAll('[data-ed-ch]').forEach(btn => btn.addEventListener('click', () => navigate('chapter', Number(btn.dataset.edCh), 'narrative')));
-}
-
-/* --------------------------------------------------------------------------
-   VIEW 6: 48-CASE EXECUTIVE LIBRARY
+   VIEW 5: 48-CASE EXECUTIVE LIBRARY
    -------------------------------------------------------------------------- */
 function renderCaseCardHTML(c, showChapterLink = true) {
   return `

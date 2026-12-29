@@ -1,0 +1,324 @@
+{
+  "manuscript_meta": {
+    "title": "The AI-Native Enterprise: An Executive Playbook for Rebuilding Your Organization",
+    "author": "Satya Gunampalli",
+    "chapters_audited": 12,
+    "pre_revision_word_count": 47284,
+    "composite_pre_revision_score": 7.0,
+    "composite_target_score": 9.5
+  },
+  "overall_verdict": {
+    "status": "Conditional Acquire — Strong Acquire Upon Execution of Second Edition Revision Blueprint",
+    "headline": "A high-conviction, operationally sharp first draft poised to jump from 'strong consulting playbook' to 'category-defining business classic' once deduplicated, globalized, and rendered timeless.",
+    "summary": "Satya Gunampalli's core thesis—that AI fails as departmental SaaS enablement and compounds only as a rebuilt enterprise operating system—is genuinely book-worthy, anchored by standout set pieces in Chapters 5, 8, 9, and 10. However, the 47,284-word draft currently reads like twelve standalone monographs bound together: Shopify appears across 7 chapters (memo quoted verbatim 5 times), Duolingo across 5, Klarna across 4; Chapters 4 and 5 share the exact same 1979 IBM epigraph; Chapters 3 and 4 both open with a fictional composite named 'Maya' running 9 agents; 2025/2026 timestamps appear 455 times; and ~75% of primary cases skew toward U.S. tech. Executing this Second Edition Blueprint resolves every continuity defect, assigns strict single-chapter anchor ownership, weaves 12 global regulated non-tech cases, and coins 12 ownable executive laws built to endure past 2030."
+  },
+  "scores": [
+    {
+      "dimension": "Executive Utility & Boardroom Actionability",
+      "pre_revision": 8.2,
+      "target_post_revision": 9.6,
+      "rationale": "Strong diagnostics and governance frameworks (AI Maturity Audit, Accountability Matrix, Transparency Charter), held back by internal 'Deliverable 04' dataroom phrasing and insufficient proprietary coined laws."
+    },
+    {
+      "dimension": "Narrative Propulsion & Opening Craft",
+      "pre_revision": 7.0,
+      "target_post_revision": 9.4,
+      "rationale": "Electric real cold opens in Ch. 1, 5, 7, 8, and 10 are undercut by six fabricated composite vignettes (double 'Maya,' 'Elena Vance,' 'Meridian Services,' and generic Tuesday-morning meetings)."
+    },
+    {
+      "dimension": "Timelessness & Prose Architecture",
+      "pre_revision": 6.6,
+      "target_post_revision": 9.3,
+      "rationale": "455 mentions of '2025/2026' (once every 104 words), 600 em-dashes (~50/chapter; 71 in Ch. 10), and uniform chapter templates tether enduring organizational laws to a perishable news cycle."
+    },
+    {
+      "dimension": "Empirical Rigor & Causal Discipline",
+      "pre_revision": 7.4,
+      "target_post_revision": 9.5,
+      "rationale": "Rare peer-reviewed depth (AER, QJE, ASQ, PNAS, Lancet, Nature), weakened by RPE selection bias and monopoly-rent confounding in Ch. 3, sample-size drift, and treating '1:9' as a fixed constant."
+    },
+    {
+      "dimension": "Global & Regulated-Industry Realism",
+      "pre_revision": 6.8,
+      "target_post_revision": 9.4,
+      "rationale": "High points (Bayer, Haier, DBS, Deutsche Telekom, CNIL, Mercado Libre) prove global range, yet ~75% of proof points remain U.S. tech/SaaS rather than European, Asian, LatAm, and regulated physical industries."
+    },
+    {
+      "dimension": "Cross-Chapter Cohesion & Continuity",
+      "pre_revision": 6.1,
+      "target_post_revision": 9.7,
+      "rationale": "Lowest-scoring dimension due to severe case-study déjà vu (Shopify 7x, Duolingo 5x, Klarna 4x), duplicate Ch. 4/Ch. 5 epigraph, double 'Maya,' Ch. 6's 1:9 ratio misstatement, and heading/Part-title drift."
+    }
+  ],
+  "publishing_houses": [
+    {
+      "house": "Harvard Business Review Press",
+      "editor_persona": "VP & Executive Acquisitions Editor",
+      "lens": "Executive utility, proprietary coined frameworks, CEO/CFO Monday-morning decision sharpness, zero fluff",
+      "rating": 7.8,
+      "praise": "Diagnoses Fortune 500 enablement paralysis with sharp C-suite fluency; killing Hay headcount pay grading (Ch. 4) and engineering risk-segmented governance in the Accountability Matrix (Ch. 5) and AI Transparency Charter (Ch. 9) deliver immediate boardroom value.",
+      "critique": "Borrows too many external labels (10-20-70, Workslop, Jagged Frontier, Moral Crumple Zone, 7 Powers) instead of minting Gunampalli's own boardroom laws; internal 'Deliverable 04' references break print-book authority; CFO unit-economics and EBITDA payback curves need sharper modeling.",
+      "key_mandate": "Own the vocabulary: install twelve interlocked proprietary executive laws, eliminate dataroom jargon, and sharpen every chapter into concrete Monday-morning CEO/CFO capital and org-design directives.",
+      "second_edition_upgrade": "Coined 12 trademark-worthy operating laws (from The Group-Drive Fallacy to The Deflation-Compounding Rule), replaced all 'Deliverable 04' references with integrated Playbook Toolkits, and added explicit CFO payback and comp math across Ch. 1, 4, 8, and 12."
+    },
+    {
+      "house": "Stripe Press",
+      "editor_persona": "Editorial Director",
+      "lens": "Timeless clarity, systems-thinking craft, architectural elegance, historical parallels, 2030 durability",
+      "rating": 6.8,
+      "praise": "Institutional history and systems parallels genuinely sing—Paul David's 1895 textile mill (Ch. 1), Daniel McCallum's 1855 Erie Railroad org chart (Ch. 3), Polanyi and Beane's da Vinci surgical console (Ch. 8), Air France 447 (Ch. 10), and The Taste Compiler (Ch. 12).",
+      "critique": "455 explicit '2025/2026' timestamps age durable principles into a quarterly news digest; 600 em-dashes (~50/chapter; 71 in Ch. 10) and repeated 'Conventional wisdom fails in two opposite ways' templates create a whitepaper cadence; systems trade-offs on context layers and eval rot need deeper engineering texture.",
+      "key_mandate": "Write for 2030, not Q4 2026: cut date-stamp density by 55%+, halve em-dash counts into crisp declarative rhythm, and deepen systems-engineering mechanics.",
+      "second_edition_upgrade": "Slashed 2025/2026 timestamp clutter by >50%, capped em-dashes at ≤30 per chapter, retired boilerplate templates, and deepened systems architecture around decision telemetry, model-agnostic gateways, and eval decay."
+    },
+    {
+      "house": "Portfolio / Penguin Random House",
+      "editor_persona": "Senior Business Bestseller Acquisitions Editor",
+      "lens": "Narrative propulsion, unforgettable opening vignettes, human drama, sticky vocabulary, page-turning momentum",
+      "rating": 7.1,
+      "praise": "Four cold opens already have unmistakable bestseller snap: Jake Moffatt's $812 Air Canada bereavement ruling (Ch. 5), Roy Lee's Interview Coder ambush (Ch. 7), the sidelined da Vinci surgical resident (Ch. 8), and 19 Polish endoscopists losing 20% unaided skill (Ch. 10).",
+      "critique": "Six chapters rely on synthetic composite fiction—including two consecutive fictional 'Maya's running 9 agents (Ch. 3 & Ch. 4), 'Elena Vance' (Ch. 6), two Tuesday-morning COOs (Ch. 9 & Ch. 11), and 'Meridian Services' (Ch. 12); survey-stacking paragraphs stall momentum; syllabus-style Bridges dilute page-turning tension.",
+      "key_mandate": "Replace composite fiction with verifiable human drama, kill double-'Maya,' trim literature-review survey dumps by 30%, and end chapters on unresolved strategic tension.",
+      "second_edition_upgrade": "Replaced fictional cold opens with vivid real-world dramas—Bayer vs. Nvidia (Ch. 3), Sears privacy-screen boardrooms vs. Haier (Ch. 4), DBS Bank's 4,000-role candor paradox (Ch. 6), Barclays' 7-day surveillance revolt (Ch. 9), Duolingo's 48-hour backlash (Ch. 11), and Chegg's $14.6B collapse vs. ServiceNow (Ch. 12)."
+    },
+    {
+      "house": "MIT Press",
+      "editor_persona": "Senior Technology & Organizational Economics Editor",
+      "lens": "Empirical discipline, methodological caveats, steelmanned counterarguments, causal rigor vs. correlation, anti-determinism",
+      "rating": 7.4,
+      "praise": "Exceptional peer-reviewed bibliography for an executive playbook (AER, QJE, ASQ, Organization Science, PNAS, Personnel Psychology, Lancet, Nature) paired with admirable candor on MIT's n=54 EEG preprint and Challenger's layoff-attribution caveats.",
+      "critique": "Ch. 3's RPE table confounds flat org design with NVIDIA GPU monopoly rents and Midjourney/Cursor PLG economics; BCG 3.6x TSR and McKinsey CEO-oversight correlations drift toward causal claims; '1:9' is reified as a universal ratio rather than an economic equilibrium; BetterUp/MIT NANDA/Shopify figures contain cross-chapter inconsistencies.",
+      "key_mandate": "Enforce strict causal hygiene: add economic controls to RPE and consulting correlations, reframe 1:9 via Garicano's knowledge hierarchies, reconcile every statistic, and steelman the rational-waiter and regulated-compliance counterarguments.",
+      "second_edition_upgrade": "Added Methodological Controls to Ch. 3's RPE benchmark, introduced The Elastic Span Rule (1:25 deterministic ops vs. 1:3 high-liability pods), reconciled all sample sizes and Shopify FY25 metrics, and steelmanned counterarguments across all 12 chapters."
+    },
+    {
+      "house": "Financial Times & McKinsey Business Book of the Year",
+      "editor_persona": "Boardroom & Global Impact Critic",
+      "lens": "Global non-U.S. perspective (Europe, Asia, LatAm), regulated-industry realism, cross-chapter cohesion, eliminating repetition",
+      "rating": 6.9,
+      "praise": "Global anchor cases—Bayer AG (Germany), Haier Group (China), DBS Bank (Singapore), Deutsche Telekom and CNIL/Amazon France (EU), and Mercado Libre (LatAm)—demonstrate genuine multinational authority far beyond Silicon Valley.",
+      "critique": "Cover-to-cover readers experience acute case déjà vu (Shopify 7x, Duolingo 5x, Klarna 4x, Microsoft 9x, Amazon 8x); ~75% of primary examples still skew U.S. tech/SaaS; Board audit-committee duties and APAC/sovereign regulatory divergence are under-developed.",
+      "key_mandate": "Enforce ruthless single-chapter Anchor Ownership for every company and study, diversify with 12 fresh global regulated non-tech cases, and elevate the Board-of-Directors fiduciary lens.",
+      "second_edition_upgrade": "Implemented a strict Anchor Ownership Matrix eliminating verbatim case repeats across all 12 chapters, integrated 12 global regulated cases (Siemens, BBVA, Ping An, Schneider Electric, ING, Nubank, Maersk, Bosch, Unilever, Toyota, Novartis/Roche, BBC/IG Metall, Komatsu), and added APAC/Board governance architecture."
+    }
+  ],
+  "cross_chapter_audit": {
+    "continuity_fixes": [
+      "Replace duplicate 1979 IBM epigraph in Ch. 4 (keep exclusively in Ch. 5; assign Rickover or Zhang Ruimin to Ch. 4).",
+      "Eliminate double fictional protagonist 'Maya' running 9 agents in consecutive chapters (Ch. 3 and Ch. 4).",
+      "Fix Ch. 6 line 26 misstatement calling Ch. 3's 1:9 human-to-agent ratio a '1:9 manager-to-contributor ratio.'",
+      "Standardize Shopify metrics to FY2025 ($11.6B revenue, 7,600 staff, $1.63M RPE) in Ch. 4 (replacing outdated FY2024 $8.88B/$1.09M).",
+      "Standardize BetterUp/Stanford workslop sample to n=1,150 (40%, 1h 56m, $186/mo) in Ch. 10 and MIT NANDA in Ch. 1.",
+      "Standardize headings (# Chapter 4: single line; Ch. 5 '## 1.' instead of '## Section 1:'), align Ch. 8 Bridge to 'Part IV: Culture, Governance, and Sustainable Advantage,' and remove Ch. 10's stray Part header line."
+    ],
+    "anchor_ownership_map": {
+      "Klarna (The Klarna Test)": 1,
+      "BCG 10-20-70 & MIT NANDA (95%)": 1,
+      "Moderna (HR+IT Merger & 750 GPTs)": 2,
+      "Amazon (Jassy 15% Delayering) & MS Work Trend / Korn Ferry": 3,
+      "Shopify (Crafter/Manager Comp, Flex Comp & FY25 RPE)": 4,
+      "BCG Jagged Frontier (758 Consultants) & Elish Moral Crumple Zone": 5,
+      "DBS Bank (Radical Transparency & Reskilling)": 6,
+      "Canva / Meta / Anthropic Live AI Interviews & Mobley v. Workday": 7,
+      "Anthropic Coding RCT (50% vs 67%), PwC $100M+ Cert & KPMG (57%)": 8,
+      "Microsoft Viva Insights, CNIL Amazon France & Deutsche Telekom": 9,
+      "Bainbridge (1983), MS/CMU CHI 2025, MIT EEG & BetterUp Workslop": 10,
+      "Duolingo (148 Courses, Apr 2025 Memo Backlash & Apr 2026 Rollback)": 11,
+      "Walmart (Route Opt -> SaaS & Connect), ServiceNow, Mercado Libre & Chegg": 12
+    }
+  },
+  "chapter_directives": [
+    {
+      "chapter_number": 1,
+      "chapter_title": "Beyond Software — Why AI Enablement Fails",
+      "primary_upgrade": "Elevate into a timeless Board-and-CFO thesis with global industrial proof and zero Chapter 2 overlap.",
+      "coined_concept": "The Group-Drive Fallacy (and The Enablement Tax)",
+      "anchor_cases": ["Edison/Paul David 1895 Textile Mill", "Klarna (The Klarna Test)", "McDonald's/IBM AOT", "BCG 10-20-70", "MIT NANDA 95%"],
+      "new_global_cases": ["Siemens (Industrial Copilot shop-floor PLC workflows)", "BBVA (Spain/LatAm credit & risk workflow redesign)"],
+      "cases_to_cut_or_condense": ["Moderna (move full case to Ch. 2)", "Duolingo (move full case to Ch. 11)", "Shopify (move full case to Ch. 4)"],
+      "directives": [
+        "Keep Paul David's 1895 textile mill, strip 'in late 2026' timestamps, and sharpen the boardroom scene with a 3-line CFO P&L ledger ($18M spend vs. 0 bps EBIT lift and 22-day onboarding).",
+        "Anchor Klarna (The Klarna Test) and McDonald's/IBM AOT; cut the full Moderna, Duolingo, and Shopify subsections so they live cleanly in Ch. 2, 11, and 4.",
+        "Add Siemens (Industrial Copilot embedded in German/global shop-floor PLC engineering) and BBVA (end-to-end credit and risk workflow redesign across Spain and LatAm).",
+        "Steelman causal caveats on BCG's 3.6x TSR (selection bias) and address when waiting on commodity wrappers is rational—only alongside immediate data-lineage and process redesign.",
+        "Replace 'Deliverable 04' with 'The AI Maturity Audit (Chapter 1 Playbook Toolkit)' and close on an unresolved boardroom tension pulling into Ch. 2."
+      ]
+    },
+    {
+      "chapter_number": 2,
+      "chapter_title": "The Top-Down Imperative — Transformation Starts in the C-Suite",
+      "primary_upgrade": "Strip out Chapter 1's recycled surveys and cautionary cases so Chapter 2 owns C-suite fluency, signaling physics, and global CEO sponsorship.",
+      "coined_concept": "The Executive Altitude Illusion (and The 90-Minute Fluency Floor)",
+      "anchor_cases": ["Moderna (Tracey Franklin HR+IT merger)", "BNY (Robin Vince)", "Satya Nadella's 5 Prompts", "Jensen Huang", "NBER 1.5-Hour Study"],
+      "new_global_cases": ["Ping An Group (China — Chairman Peter Ma weekly AI operating reviews)", "Schneider Electric (France — global C-suite AI sponsorship)"],
+      "cases_to_cut_or_condense": ["MIT NANDA 95% (Ch. 1)", "S&P Global 42% (Ch. 1)", "BCG 10-20-70 / 3.6x TSR (Ch. 1)", "Klarna (Ch. 1)", "Duolingo (Ch. 11)", "BetterUp workslop (Ch. 10)"],
+      "directives": [
+        "Sharpen 'The Printed-Email CEO' with crisp 1990s digital-transition contrast and strip breathless 'February 2026' phrasing from the NBER 1.5-hour finding.",
+        "Cut full retellings of MIT NANDA, S&P Global, BCG 10-20-70/3.6x TSR, Klarna, Duolingo, and BetterUp workslop (1-line callbacks only); anchor Moderna, BNY, Nadella, and Huang.",
+        "Add Ping An Group (China — embedding hands-on AI reviews across 300K+ insurance, banking, and healthcare staff) and Schneider Electric (France).",
+        "Trim Section 3's 6-survey pileup to two sharpest contrasts (McKinsey Superagency 4% vs. 13% + PNAS social stigma) and explicitly caveat McKinsey's CEO-EBIT correlation.",
+        "Rewrite Section 5 around Performative vs. Outcome Mandates using Orgvue's 55% cut-regret data and 1-sentence pointers to Ch. 1's Klarna Test and Ch. 11's Duolingo case."
+      ]
+    },
+    {
+      "chapter_number": 3,
+      "chapter_title": "Designing for the 1:9 Ratio — Flattening the Hierarchy",
+      "primary_upgrade": "Kill fictional 'Maya' #1, add organizational economics to the RPE table and '1:9' ratio, and balance Big Tech with European regulated delayering.",
+      "coined_concept": "The Relay Tax & The Elastic Span Rule",
+      "anchor_cases": ["Daniel McCallum 1855 Erie Railroad", "Bayer AG (DSO)", "Nvidia (36-60 Directs)", "Amazon (Jassy 15% Delayering)", "Meta 50:1 Reversal", "MS Work Trend & Korn Ferry"],
+      "new_global_cases": ["ING Bank (Netherlands — ECB-supervised agile squad delayering)"],
+      "cases_to_cut_or_condense": ["Fictional 'Maya' #1 cold open", "Shopify April 2025 memo quote (Ch. 4)"],
+      "directives": [
+        "Transition directly from Daniel McCallum's 1855 Erie Railroad org chart to the real contrast between Bayer AG's 12-layer, 1,362-page rulebook and Nvidia's flat 36–60 direct-report co-design—deleting fictional 'Maya.'",
+        "Add a Methodological Controls Note and Margin/Model Driver column to the RPE benchmark table separating org flatness from GPU monopoly rents (Nvidia) and PLG distribution (Midjourney/Cursor).",
+        "Introduce The Elastic Span Rule grounded in Garicano's knowledge hierarchies: 1:25 in deterministic ops vs. 1:3 in legal/clinical pods, explaining Meta's 50:1 reversal and Korn Ferry's Chief-of-Staff shadow tax.",
+        "Add ING Bank (Netherlands) alongside Bayer AG for European regulated delayering, and cut Shopify's repeated April 2025 memo quote from Path A.",
+        "Replace 'Deliverable 04' with 'The Org-Chart Stress Test (Chapter 3 Playbook Toolkit)' and halve 2025/2026 date-stamp density."
+      ]
+    },
+    {
+      "chapter_number": 4,
+      "chapter_title": "The Directly Responsible Individual (DRI) — Building a Fleet of Mini-CEOs",
+      "primary_upgrade": "Fix the duplicate epigraph and double 'Maya,' establish Shopify as Canonical Anchor with accurate FY2025 figures, and eliminate Ch. 3 stat overlap.",
+      "coined_concept": "The Single-Name Rule (and The Headcount-Decoupling Imperative)",
+      "anchor_cases": ["Shopify (Crafter/Manager Comp, Flex Comp & FY25 $11.6B/$1.63M RPE)", "Haier Group (4,000 Microenterprises)", "Sears Holdings (Hunger Games)", "Apple / GitLab / Amazon STLs", "McKinsey $250M Decision Drag & Bain Rule of 7"],
+      "new_global_cases": ["Nubank (Brazil/LatAm — autonomous single-threaded credit/product squads serving 100M+ regulated customers)", "Roche / Novartis clinical DRI pods"],
+      "cases_to_cut_or_condense": ["Duplicate 1979 IBM epigraph (Ch. 5)", "Fictional 'Maya' #2 cold open", "MS Work Trend / Korn Ferry / Jassy 15% (Ch. 3)", "Anthropic Jan 2026 coding RCT (Ch. 8)"],
+      "directives": [
+        "Replace the duplicate 1979 IBM epigraph with Admiral Hyman G. Rickover (or Haier's Zhang Ruimin), merge split H1 into single-line '# Chapter 4: ...', and update Shopify to FY2025 ($11.6B / 7,600 staff / $1.63M RPE).",
+        "Replace fictional 'Maya' #2 with a real cold open contrasting Sears Holdings' 30 warring mini-CEOs (laptop privacy screens in board meetings) against Haier Group's 4,000 customer-paid microenterprises.",
+        "Cut repeated Microsoft Work Trend, Gartner/Revelio/Korn Ferry, Andy Jassy 15%, and Anthropic coding RCT blocks (1-line callbacks); anchor McKinsey's $250M decision-drag and Bain's Rule of 7.",
+        "Add Nubank (Brazil/LatAm) or Roche/Novartis clinical-trial DRI pods to prove single-threaded mini-CEOs thrive under strict financial and clinical regulators.",
+        "Add a concrete worked CFO table showing a 50-person director earning more leading a 4-person + 15-agent pod under Three-Track Parity and the 1.2x AI-Leverage Multiplier."
+      ]
+    },
+    {
+      "chapter_number": 5,
+      "chapter_title": "The Accountability Matrix — Mapping Risk, Complexity, and Automation",
+      "primary_upgrade": "Polish an already standout governance centerpiece by removing Walmart's duplicate routing case, splitting Elish/Bainbridge with Ch. 10, fixing headers, and adding APAC/Board audit depth.",
+      "coined_concept": "The Consequence-Bounded Autonomy Law (and The Active-Friction Mandate)",
+      "anchor_cases": ["Moffatt v. Air Canada ($812)", "BCG Jagged Frontier (758 Consultants)", "UPS ORION", "Morgan Stanley & JPMorgan", "Kisting-Leung v. Cigna (1.2s) & Elish Moral Crumple Zone", "Knight Capital ($440M/45m)"],
+      "new_global_cases": ["A.P. Moller–Maersk (Denmark — bounded autonomous container routing) or Ping An / Allianz (capped Zone 1 micro-claims)", "Singapore IMDA Agentic AI Framework & MAS FEAT"],
+      "cases_to_cut_or_condense": ["Walmart 30M-mile routing block (Ch. 12)", "Lisanne Bainbridge 1983 full block (condense to 1-line pointer to Ch. 10)"],
+      "directives": [
+        "Retain the 1979 IBM epigraph exclusively in Chapter 5 and standardize headings from '## Section 1:'–'## Section 5:' to '## 1.'–'## 5.'.",
+        "Keep UPS ORION, cut Walmart's repeated 30M-mile routing block (anchored in Ch. 12), and add A.P. Moller–Maersk (Denmark) or Ping An / Allianz for hard-capped Zone 1 autonomy.",
+        "Own Madeleine Elish's 'Moral Crumple Zone' and Kisting-Leung v. Cigna's 1.2-second rubber stamp fully here; condense Lisanne Bainbridge (1983) to a 1-line bridge pointing to Ch. 10.",
+        "Add APAC regulatory pillars (Singapore IMDA Agentic AI Framework and MAS FEAT) alongside EU AI Act, NIST, and ISO 42001 plus a crisp 3-item Board Audit-Committee Risk Register.",
+        "Rename 'Why Conventional Wisdom Fails: The Twin Traps...' to 'Why Uniform Governance Breaks in Production' and trim redundant date stamps."
+      ]
+    },
+    {
+      "chapter_number": 6,
+      "chapter_title": "Navigating the Purpose Void — Honest Communication and Reskilling",
+      "primary_upgrade": "Fix the 1:9 ratio misstatement, upgrade the cold open beyond generic fiction, strip Klarna/Duolingo/Amazon repeats, and add European industrial reskilling proof.",
+      "coined_concept": "The Purpose Void & The Mobility Dividend",
+      "anchor_cases": ["DBS Bank (Singapore — 4,000 role candor + 91% engagement + iGrow/iCoach)", "Edelman Trust Cliff", "Gallup Familiarity-Fear", "AT&T Future Ready", "Challenger AI-Washing"],
+      "new_global_cases": ["Robert Bosch GmbH (Germany — paid-work-hours AI Academy for 40,000+ staff with works councils)", "Unilever Flex Experiences internal talent marketplace"],
+      "cases_to_cut_or_condense": ["Duolingo April 2025 memo (Ch. 11)", "Klarna 700 agents/Bloomberg (Ch. 1)", "Amazon 14,000 cuts (Ch. 3)", "Generic 'Tuesday 8:42 a.m. Elena Vance' opener"],
+      "directives": [
+        "Fix Line 26 continuity error immediately: correct '1:9 manager-to-contributor ratio (Chapter 3)' to '1:9 human-to-agent operating ratio (Chapter 3).'",
+        "Replace the generic 'At 8:42 a.m. on a Tuesday in early 2026, Elena Vance...' opener by leading directly with DBS Bank's real Feb 2025 disclosure of 4,000 expiring contract roles paired with a 91% engagement score.",
+        "Cut the full Duolingo, Klarna, and Amazon 14,000-cuts blocks (1-line callbacks to Ch. 1, 3, and 11); anchor DBS Bank, AT&T Future Ready, and PwC/Walmart.",
+        "Add Robert Bosch GmbH (Germany — paid-hours AI Academy retraining 40K+ industrial engineers/associates alongside works councils) or Unilever's Flex Experiences.",
+        "Expand Section 5's closing with candid CFO transition math for genuinely non-redeployable roles (12–18-month horizon maps + transition grants protecting trust among the remaining 85%)."
+      ]
+    },
+    {
+      "chapter_number": 7,
+      "chapter_title": "The New Currency of Talent — Hiring for Durable Human Skills",
+      "primary_upgrade": "Preserve the electric Interview Coder opener and Deming/Sackett rigor, delete Shopify's 5th memo repeat, and prove non-tech global hiring reinvention.",
+      "coined_concept": "The Verification Inversion",
+      "anchor_cases": ["Roy Lee / Interview Coder", "David Deming (Social-Skill Complementarity)", "Sackett et al. (Validity Hierarchy)", "Canva / Meta / Anthropic Live AI Interviews", "Mobley v. Workday & UW Bias Audit"],
+      "new_global_cases": ["Unilever (UK/Global — structured skills-first commercial assessments & algorithmic bias-audit lessons)", "Non-tech live AI credit/clinical work sample"],
+      "cases_to_cut_or_condense": ["Shopify March 2025 memo verbatim quote & FY25 $11.6B/$1.63M block (Ch. 4)", "Full workslop stats (Ch. 10)"],
+      "directives": [
+        "Delete the verbatim March 20, 2025 Lütke memo and FY2025 $11.6B/$1.63M block from Section 4 (Ch. 4); retain only Lütke's 4-line peer-review 'reputation to live up to' insight.",
+        "Complement Canva, Meta, and Anthropic with Unilever (UK/Global) structured commercial hiring lessons plus a concrete Non-Tech Live AI Work Sample (auditing a flawed credit or clinical brief).",
+        "Keep workslop to one sharp sentence (full BetterUp stats live in Ch. 10) and streamline Sections 1–2 around Deming's cognitive-social complementarity.",
+        "Deepen the Anti-Charisma Guardrail to prevent penalizing introverted, neurodivergent, or non-native-English analytical stars by decoupling conversational polish from verification rigor.",
+        "Retain PwC's 35% surge in 'seniorized entry-level roles' as the dramatic cliffhanger bridging into Chapter 8."
+      ]
+    },
+    {
+      "chapter_number": 8,
+      "chapter_title": "Rebuilding the Talent Pipeline — Developing Future Expertise",
+      "primary_upgrade": "Polish an already standout chapter by stripping Klarna's 4th repeat, fixing Part IV's title, adding Japanese industrial apprenticeship discipline, and modeling mentor-guild ROI.",
+      "coined_concept": "The Missing-Rung Penalty & The Earned-Autonomy Apprenticeship",
+      "anchor_cases": ["Matt Beane Robotic Operating Room", "Stanford Canaries in the Coal Mine (-19%)", "Anthropic Coding Mastery RCT (50% vs. 67%)", "KPMG/Melbourne (57% hidden / 66% unchecked)", "PwC $100M+ Critical Thinking Cert", "A&O Shearman / Palantir / AWS 11K Interns / Shopify Dev Degree"],
+      "new_global_cases": ["Toyota Motor Corporation (Japan — Monozukuri master-apprentice doctrine preserving manual genchi genbutsu alongside factory robotics and AI)"],
+      "cases_to_cut_or_condense": ["Klarna 700 agents & May 2025 Bloomberg quote (Ch. 1)", "MS Research/CMU CHI 2025 full block (condense to 1-line bridge to Ch. 10)"],
+      "directives": [
+        "Delete Klarna's 700-agent / May 2025 Bloomberg repeat from Section 5 (1-line callback to Ch. 1; focus instead on intern-for-senior labor arbitrage) and fix Line 159's Part IV title to 'Part IV: Culture, Governance, and Sustainable Advantage.'",
+        "Anchor Anthropic's coding RCT (50% vs. 67%, Conceptual Inquiry) and KPMG/Melbourne (57% hidden / 66% unchecked) here; condense MS Research/CMU CHI 2025 to a 1-line pointer to Ch. 10.",
+        "Add Toyota Motor Corporation (Japan — Monozukuri master-apprentice training preserving manual root-cause troubleshooting beside factory robotics and AI quality loops).",
+        "Model the CFO payback of 15–20% protected veteran mentor capacity against Bersin's 6x external senior-hiring cost and 5-year bench hollowing.",
+        "Halve Chapter 8's 49 combined 2025/2026 timestamps and replace 'Deliverable 04' with 'The Next-Gen Apprenticeship Model (Chapter 8 Playbook Toolkit).'"
+      ]
+    },
+    {
+      "chapter_number": 9,
+      "chapter_title": "Transparent Oversight — Using AI Visibility Without Breaking Trust",
+      "primary_upgrade": "Pair superb legal and empirical depth with a real-world cold open, Nordic/APAC co-determination norms, and a crisp regulated legal-vault carve-out.",
+      "coined_concept": "The Visibility Paradox & Bidirectional Intelligence",
+      "anchor_cases": ["Barclays 7-Day Sapience Revolt", "CNIL €32M Amazon France Ruling", "Deutsche Telekom BetrVG § 87", "Microsoft Viva Insights Pivot", "Ethan Bernstein Curtain Experiment", "Ravid 94-Study Meta-Analysis"],
+      "new_global_cases": ["Nordic co-determination (Sweden's MBL)", "Japan's APPI privacy governance"],
+      "cases_to_cut_or_condense": ["Fictional Tuesday 9:01 a.m. meeting cold open"],
+      "directives": [
+        "Replace the fictional Tuesday 9:01 a.m. meeting opener with Barclays' February 2020 seven-day surveillance mutiny (or CNIL's €32M Amazon France ruling), bridging directly to ambient AI meeting bots.",
+        "Expand Section 4 with Nordic co-determination (Sweden's MBL) and Japan's APPI operational norms to show why exporting the highest global privacy floor accelerates deployment.",
+        "Tighten Section 1–2 transitions so Wells Fargo/Goodhart and Bernstein/Thiel hit without repeating the same performative-busyness conclusion.",
+        "Add a Legal-Vault Carve-Out addressing CISOs and General Counsels on FINRA/MiFID II mandatory call recording, DLP, and litigation holds—strictly walled off from operational dashboards and HR scoring.",
+        "Fix the Bridge's Ch. 10 subtitle to match Chapter 10's actual title ('Guarding Against Cognitive Atrophy — Institutionalizing Critical Thinking')."
+      ]
+    },
+    {
+      "chapter_number": 10,
+      "chapter_title": "Guarding Against Cognitive Atrophy — Institutionalizing Critical Thinking",
+      "primary_upgrade": "Strip five repeated studies owned by Ch. 5 and Ch. 8, fix the stray Part header, halve the manuscript-high 71 em-dashes, and sharpen its proprietary law.",
+      "coined_concept": "The Fluency-Rigor Decoupling & The Brain-First Law",
+      "anchor_cases": ["The Lancet Polish Endoscopists (-20% skill)", "Air France 447", "Lisanne Bainbridge (1983)", "MS/CMU CHI 2025 (319 workers)", "MIT EEG (Brain-to-LLM)", "Wharton GPT Tutor (PNAS)", "NeurIPS Artificial Hivemind", "BetterUp Workslop (n=1,150)", "Deloitte Australia AUD $440K Refund & Amazon 6-Page Study Hall"],
+      "new_global_cases": ["Novartis / Roche (Switzerland — clinical scientific red-teaming protocols)", "EASA / Lufthansa (post-AF447 recurrent manual-proficiency drills)"],
+      "cases_to_cut_or_condense": ["BCG Jagged Frontier 758 consultants (Ch. 5)", "KPMG/Melbourne 57% (Ch. 8)", "Anthropic coding RCT (Ch. 8)", "Elish Moral Crumple Zone (Ch. 5)", "PwC $100M+ cert (Ch. 8)"],
+      "directives": [
+        "Anchor Bainbridge (1983), MS/CMU CHI 2025, MIT EEG (Brain-to-LLM), Wharton GPT Tutor, NeurIPS Artificial Hivemind, and BetterUp Workslop (n=1,150) here; cut full retellings of BCG Jagged Frontier, KPMG/Melbourne, Anthropic RCT, Elish, and PwC $100M+ to 1-line callbacks.",
+        "Replace the cut PwC block in Section 5 with Novartis/Roche (Switzerland) scientific red-teaming protocols and EASA/Lufthansa recurrent manual-proficiency checks.",
+        "Remove the stray '**Part IV: Culture, Governance, and Sustainable Advantage**' line below H1, cut 71 em-dashes down to ≤30, and retire 'Conventional corporate wisdom claims...' boilerplate.",
+        "Steelman the speed-vs-friction objection via Type 1 (irreversible) vs. Type 2 (reversible) bifurcation, confining the 5-gate protocol to the top ~15% of consequential decisions.",
+        "Preserve the evocative 'back row of the town hall' closing paragraph leading into Chapter 11."
+      ]
+    },
+    {
+      "chapter_number": 11,
+      "chapter_title": "Overcoming Cultural Resistance — Turning Skeptics into Builders",
+      "primary_upgrade": "Make Chapter 11 Duolingo's true Anchor Chapter, kill the fictional Tuesday media-COO cold open, cut the manuscript-high 34 mentions of '2026,' and add European media/union co-design proof.",
+      "coined_concept": "The Diagnostic Dissent Principle",
+      "anchor_cases": ["Duolingo (148 Courses, Apr 28 2025 Memo Revolt & Apr 2026 Review Rollback)", "WRITER Sabotage Study (29% / 44% Gen Z)", "HBS Symbolic Adoption", "CNET / Sports Illustrated", "Microsoft 400+ RAI Champs", "Salesforce Office of Ethical & Humane Use", "WGA / SAG-AFTRA"],
+      "new_global_cases": ["BBC / Financial Times (UK — newsroom-co-authored generative AI editorial provenance charters)", "Mercedes-Benz / IG Metall (Germany — co-designed engineering AI ethics & reskilling accords)"],
+      "cases_to_cut_or_condense": ["Fictional Tuesday financial-media COO cold open", "Stanford Canaries repeat (Ch. 8)", "Challenger layoff repeat (Ch. 6)"],
+      "directives": [
+        "Replace the fictional Tuesday financial-media COO with Duolingo's real April 28, 2025 'AI-first' LinkedIn memo—opening directly on how shipping 148 courses in a year still detonated a 48-hour revolt and forced the April 2026 review rollback.",
+        "Add BBC / Financial Times (UK newsroom-co-authored provenance charters) and Mercedes-Benz / IG Metall (Germany co-designed engineering AI accords) alongside Microsoft ORA and Salesforce.",
+        "Cut Chapter 11's 34 mentions of '2026' by 60%, trim redundant Stanford Canaries (Ch. 8) and Challenger (Ch. 6) repeats, and spotlight WRITER's sabotage data, HBS symbolic adoption, and BCG/MIT Sloan's 3x ROI.",
+        "Require any 14-day Conditional Hold in the Constructive Dissent Engine to submit a falsifiable risk hypothesis, steelmanning against ideological filibustering.",
+        "Vary Section 2's five parallel Fault Line mini-essays for sharper investigative pacing."
+      ]
+    },
+    {
+      "chapter_number": 12,
+      "chapter_title": "Scaling the AI-Native Moat — Continuous Evolution",
+      "primary_upgrade": "Replace fictional 'Meridian Services' with a real $14.6B valuation autopsy, cut Shopify/Duolingo/BCG repeats, add global heavy-industrial moat proof, and make the closing manifesto timeless.",
+      "coined_concept": "The Deflation-Compounding Rule & The Taste Compiler",
+      "anchor_cases": ["Chegg ($14.6B / 99.15% Collapse)", "ServiceNow (Now on Now $1B+ Internal -> $1.7B+ ACV)", "Walmart (Route Optimization -> B2B SaaS + Walmart Connect $6.4B)", "Mercado Libre (18-Country Verdi)", "Epoch AI 13x/yr Deflation", "Shumailov Nature Model Collapse", "Helmer 7 Powers"],
+      "new_global_cases": ["Komatsu (Japan — Smart Construction / Landlog) or Schneider Electric (France — EcoStruxure AI platform commercializing physical operational telemetry)"],
+      "cases_to_cut_or_condense": ["Fictional 'Meridian Services' cold open", "Shopify $11.6B/Lütke memo block (Ch. 4)", "Duolingo 148 courses/rollback block (Ch. 11)", "BCG 10-20-70 / McKinsey 89%/6% full stat block (Ch. 1)"],
+      "directives": [
+        "Replace fictional 'Meridian Services' by opening directly on Chegg's 99.15% market-cap collapse ($14.6B erased) after bolting on 'CheggMate' versus ServiceNow's Now on Now compounding engine ($1B+ internal value fueling $1.7B+ commercial AI ACV).",
+        "Cut repeated Shopify $11.6B/Lütke (Ch. 4), Duolingo 148-courses (Ch. 11), and BCG 10-20-70 / McKinsey stat blocks (Ch. 1; 1-line synthesis callback only); anchor Walmart, ServiceNow, Mercado Libre, and Chegg.",
+        "Add Komatsu (Japan — Smart Construction/Landlog) or Schneider Electric (France — EcoStruxure AI) commercializing physical-asset telemetry into a global B2B intelligence moat.",
+        "Expand Section 2.4 with a CFO rule for Cost per Verified Completed Outcome (incorporating human-eval upkeep and multi-agent token multiplication) plus a quarterly Model-Vendor Concentration Audit in Q1.",
+        "Cut Chapter 12's 28 mentions of '2026' by 60%+ so The Ten Laws of the AI-Native Enterprise and Choose Your Castle endure cleanly into 2030+."
+      ]
+    }
+  ]
+}
