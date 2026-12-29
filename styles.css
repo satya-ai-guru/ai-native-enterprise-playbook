@@ -2439,7 +2439,8 @@ select.exec-select, input.exec-input, textarea.exec-textarea {
 }
 
 /* Chapter Hero PDF Download & Coined Law Pill */
-.ch-pdf-btn {
+.ch-pdf-btn,
+.chapter-meta-row a.ch-pdf-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -2455,8 +2456,10 @@ select.exec-select, input.exec-input, textarea.exec-textarea {
   white-space: nowrap;
 }
 
-.ch-pdf-btn:hover {
+.ch-pdf-btn:hover,
+.chapter-meta-row a.ch-pdf-btn:hover {
   background: #FBBF24;
+  color: #0F172A;
   transform: translateY(-1px);
   text-decoration: none !important;
 }
